@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink as Link } from "@/components/common/AppLink";
 import Image from "next/image";
 import { Mail, MapPin, Phone, Printer } from "lucide-react";
 import { footerNavPart1, footerNavPart2 } from "@/data/navigation";

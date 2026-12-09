@@ -1,12 +1,12 @@
-import Link from "next/link";
+import { AppLink as Link } from "@/components/common/AppLink";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "light" | "outline-light" | "outline";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-brand-cyan text-white before:bg-indigo-700",
-  light: "bg-white text-indigo-900 before:bg-brand-cyan hover:text-white",
+  primary: "bg-cyan-700 text-white before:bg-indigo-700",
+  light: "bg-white text-indigo-900 before:bg-cyan-700 hover:text-white",
   "outline-light": "border border-white/40 text-white before:bg-white hover:text-indigo-900",
   outline: "border border-indigo-700/30 text-indigo-800 before:bg-indigo-700 hover:text-white",
 };

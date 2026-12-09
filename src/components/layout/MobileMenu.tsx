@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { AppLink as Link } from "@/components/common/AppLink";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Mail, Phone, X } from "lucide-react";
@@ -188,7 +188,7 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                 <Link
                   href="/#contact"
                   onClick={onClose}
-                  className="inline-flex min-h-12 items-center rounded-full bg-brand-cyan px-7 font-display font-bold text-white"
+                  className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-display font-bold text-white"
                 >
                   Contact Us
                 </Link>

@@ -14,7 +14,7 @@ test.describe("Desktop navigation", () => {
 
   test("products dropdown opens by keyboard and closes with Escape", async ({ page }) => {
     await page.goto("/");
-    const btn = page.getByRole("button", { name: "Products" });
+    const btn = page.getByRole("button", { name: "Products", exact: true });
     await btn.focus();
     await page.keyboard.press("Enter");
     await expect(btn).toHaveAttribute("aria-expanded", "true");

@@ -81,7 +81,7 @@ export function ProductsSection() {
                   onClick={() => choose(c.id)}
                   className={cn(
                     "relative min-h-11 rounded-full px-5 text-sm font-bold transition-colors duration-300",
-                    active ? "text-white" : "text-indigo-900 hover:text-brand-cyan",
+                    active ? "text-white" : "text-indigo-900 hover:text-cyan-700",
                   )}
                 >
                   {active && (

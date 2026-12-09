@@ -58,3 +58,13 @@ describe("site content", () => {
     ]);
   });
 });
+
+describe("built routes", async () => {
+  const { isBuiltRoute } = await import("@/lib/routes");
+  it("only prefetches routes that exist", () => {
+    expect(isBuiltRoute("/")).toBe(true);
+    expect(isBuiltRoute("/#contact")).toBe(true);
+    expect(isBuiltRoute("/management/")).toBe(false);
+    expect(isBuiltRoute("mailto:x@y.com")).toBe(true);
+  });
+});

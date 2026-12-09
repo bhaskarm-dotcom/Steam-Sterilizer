@@ -123,7 +123,7 @@ test.describe("Enquiry form", () => {
 
     await name.fill("Asha Patel");
     await page.getByLabel("Email address").fill("not-an-email");
-    await page.getByLabel("Your requirement").fill("Need a quote for a vacuum dryer.");
+    await page.getByRole("textbox", { name: "Your requirement", exact: true }).fill("Need a quote for a vacuum dryer.");
     await page.getByRole("button", { name: "Send Enquiry" }).click();
     await expect(page.getByLabel("Email address")).toBeFocused();
     await expect(page.getByText(/valid email address/)).toBeVisible();

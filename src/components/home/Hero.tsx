@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { AppLink as Link } from "@/components/common/AppLink";
 import { ArrowDown } from "lucide-react";
 import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { Button } from "@/components/common/Button";
@@ -158,8 +158,8 @@ export function Hero() {
             className="hero-badge absolute -right-3 top-8 flex size-28 flex-col items-center justify-center rounded-full bg-brand-cyan text-center shadow-xl shadow-cyan-500/30 sm:-right-8"
             data-hero-hidden=""
           >
-            <span className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white/85">Since</span>
-            <span className="font-display text-3xl font-black leading-none">{company.established}</span>
+            <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-indigo-950">Since</span>
+            <span className="font-display text-3xl font-black leading-none text-indigo-950">{company.established}</span>
           </div>
         </div>
       </div>

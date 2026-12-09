@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import { AppLink as Link } from "@/components/common/AppLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -126,8 +126,8 @@ export function Header() {
               className={cn(
                 "hidden min-h-11 items-center whitespace-nowrap rounded-full px-6 font-display text-sm font-bold transition-colors duration-300 sm:inline-flex",
                 solid
-                  ? "bg-indigo-700 text-white hover:bg-brand-cyan"
-                  : "bg-white text-indigo-900 hover:bg-brand-cyan hover:text-white",
+                  ? "bg-indigo-700 text-white hover:bg-cyan-700"
+                  : "bg-white text-indigo-900 hover:bg-cyan-700 hover:text-white",
               )}
             >
               Contact Us
@@ -171,7 +171,7 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       className={cn(
         "group relative inline-flex min-h-11 items-center px-3 font-display text-[0.8rem] font-bold uppercase tracking-[0.08em] transition-colors duration-300",
-        solid ? "text-indigo-900 hover:text-brand-cyan" : "text-white hover:text-cyan-300",
+        solid ? "text-indigo-900 hover:text-cyan-700" : "text-white hover:text-cyan-300",
       )}
     >
       {children}
@@ -239,7 +239,7 @@ function ProductsMenu({
         onClick={() => setOpen(!open)}
         className={cn(
           "group relative inline-flex min-h-11 items-center gap-1 px-3 font-display text-[0.8rem] font-bold uppercase tracking-[0.08em] transition-colors duration-300",
-          solid ? "text-indigo-900 hover:text-brand-cyan" : "text-white hover:text-cyan-300",
+          solid ? "text-indigo-900 hover:text-cyan-700" : "text-white hover:text-cyan-300",
         )}
       >
         {label}

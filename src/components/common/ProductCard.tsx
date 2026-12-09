@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { AppLink as Link } from "@/components/common/AppLink";
 import { ArrowRight } from "lucide-react";
 import { productCategories, productHref, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
@@ -62,10 +62,10 @@ export function ProductCard({ product, index, className, reveal }: ProductCardPr
         </p>
         <Link
           href={productHref(product.slug)}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start font-display text-sm font-bold text-indigo-700 after:absolute after:inset-0 after:content-[''] hover:text-brand-cyan"
+          aria-label={`View Details: ${product.name}`}
+          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start font-display text-sm font-bold text-indigo-700 after:absolute after:inset-0 after:content-[''] hover:text-cyan-700"
         >
           View Details
-          <span className="sr-only">: {product.name}</span>
           <span className="flex size-8 items-center justify-center rounded-full bg-indigo-50 transition-[background-color,transform] duration-500 group-hover:translate-x-1 group-hover:bg-brand-cyan group-hover:text-white">
             <ArrowRight aria-hidden="true" className="size-4" />
           </span>

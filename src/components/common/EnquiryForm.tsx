@@ -93,7 +93,7 @@ export function EnquiryForm() {
               setTouched({});
               setErrors({});
             }}
-            className="mt-8 min-h-11 font-display text-sm font-bold text-indigo-700 underline underline-offset-4 hover:text-brand-cyan"
+            className="mt-8 min-h-11 font-display text-sm font-bold text-indigo-700 underline underline-offset-4 hover:text-cyan-700"
           >
             Send another enquiry
           </button>
@@ -141,7 +141,7 @@ export function EnquiryForm() {
             </p>
             <button
               type="submit"
-              className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full bg-indigo-700 px-8 font-display text-sm font-bold text-white transition-colors before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-brand-cyan before:transition-transform before:duration-500 hover:before:scale-x-100"
+              className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full bg-indigo-700 px-8 font-display text-sm font-bold text-white transition-colors before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-cyan-700 before:transition-transform before:duration-500 hover:before:scale-x-100"
             >
               Send Enquiry
               <Send aria-hidden="true" className="size-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
