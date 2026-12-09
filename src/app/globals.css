@@ -125,12 +125,11 @@ html.js:not(.reduce-motion) [data-reveal-stagger] > * {
     transform: translateY(120%) rotate(8deg);
   }
 }
-@keyframes hero-clip {
+/* Hero photo is the mobile LCP element: it must have visible pixels on the
+   first frame, so it settles into place instead of being clipped open. */
+@keyframes hero-settle {
   from {
-    clip-path: inset(100% 0% 0% 0% round 28px);
-  }
-  to {
-    clip-path: inset(0% 0% 0% 0% round 28px);
+    transform: translateY(24px) scale(0.97);
   }
 }
 @keyframes hero-zoom {
@@ -161,10 +160,10 @@ html.js:not(.reduce-motion) [data-reveal-stagger] > * {
   animation: hero-bg 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
 .hero-anim-figure {
-  animation: hero-clip 1.6s var(--ease-in-out-quart) 0.35s backwards;
+  animation: hero-settle 1.4s var(--ease-out-expo);
 }
 .hero-anim-figure img {
-  animation: hero-zoom 2s var(--ease-out-expo) 0.6s backwards;
+  animation: hero-zoom 2s var(--ease-out-expo);
 }
 .hero-anim-pop {
   animation: hero-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards;

@@ -6,8 +6,9 @@ const nextConfig: NextConfig = {
   images: {
     // Source files are WebP; the optimizer only resizes them per device and keeps WebP.
     formats: ["image/webp"],
-    // Default quality (75) is coerced to the nearest allowed value → 85.
-    qualities: [85, 90],
+    // 60: dimmed hero background · 75: hero photo (LCP) · 85: default · 90: product photos.
+    // A `quality` prop not in this list is coerced to the nearest value.
+    qualities: [60, 75, 85, 90],
   },
   /**
    * WordPress-only URLs with no page of their own → permanent redirect home.

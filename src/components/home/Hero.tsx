@@ -52,7 +52,7 @@ export function Hero() {
           alt=""
           fill
           sizes="100vw"
-          quality={85}
+          quality={60}
           loading="eager"
           className="object-cover opacity-30"
         />
@@ -100,7 +100,9 @@ export function Hero() {
                 alt="JB Brothers semi continuous steam sterilizer installed at a processing plant"
                 fill
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 460px, 90vw"
+                loading="eager"
+                quality={75}
+                sizes="(min-width: 1024px) 460px, (min-width: 540px) 460px, 90vw"
                 className="object-cover object-top"
               />
             </div>
