@@ -2,7 +2,7 @@
 
 A redesign of [steamsterilizer.in](https://www.steamsterilizer.in) for **JB Brothers**, Ahmedabad (est. 1945): an animated, mobile-first website built with Next.js.
 
-**Live preview:** https://steam-sterilizer.vercel.app/
+**Live preview:** https://bhaskar-steam-sterilizer.vercel.app/
 
 The live WordPress site is the source of truth for all content. Product names, specifications, company text, client names and photographs come from it. Nothing is invented.
 
