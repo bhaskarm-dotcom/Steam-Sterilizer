@@ -32,4 +32,8 @@ export const footerNavPart2: NavItem[] = [
   { label: "Management", href: "/management/" },
   { label: "Quality", href: "/quality/" },
   { label: "Mission", href: "/mission/" },
+  // Not in the live footer — added so these live pages are linked from somewhere:
+  { label: "MD's Desk", href: "/mds-desk/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "All Products", href: "/products/" },
 ];

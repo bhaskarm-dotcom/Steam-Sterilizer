@@ -60,8 +60,8 @@ test.describe("Homepage", () => {
   test("has organization structured data and meta description", async ({ page }) => {
     await page.goto("/");
     const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-    expect(ld["@type"]).toBe("Organization");
-    expect(ld.foundingDate).toBe("1945");
+    const org = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "Organization");
+    expect(org.foundingDate).toBe("1945");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /JB Brothers/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.steamsterilizer.in/");
   });

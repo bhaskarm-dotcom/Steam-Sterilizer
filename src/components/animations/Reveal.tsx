@@ -2,6 +2,7 @@
 
 import { useRef, type ElementType, type ComponentPropsWithoutRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { observeOnce, REVEAL_MARGIN } from "@/lib/observe";
 
 export type RevealVariant = "up" | "fade" | "left" | "right" | "clip" | "scale";
 
@@ -11,8 +12,8 @@ type RevealProps<T extends ElementType> = {
   /** Animate direct children one after another instead of the element itself */
   stagger?: number;
   delay?: number;
-  /** ScrollTrigger start, default "top 85%" */
-  start?: string;
+  /** IntersectionObserver rootMargin; default reveals at 85% of viewport height */
+  rootMargin?: string;
 } & Omit<ComponentPropsWithoutRef<T>, "as">;
 
 const FROM: Record<RevealVariant, gsap.TweenVars> = {
@@ -43,7 +44,7 @@ export function Reveal<T extends ElementType = "div">({
   variant = "up",
   stagger,
   delay = 0,
-  start = "top 85%",
+  rootMargin = REVEAL_MARGIN,
   children,
   ...rest
 }: RevealProps<T>) {
@@ -57,13 +58,20 @@ export function Reveal<T extends ElementType = "div">({
       const targets = stagger ? Array.from(el.children) : el;
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.fromTo(targets, FROM[variant], {
-          ...TO[variant],
-          delay,
-          stagger: stagger ?? 0,
-          duration: TO[variant].duration ?? 0.9,
-          scrollTrigger: { trigger: el, start, once: true },
-        });
+        gsap.set(targets, FROM[variant]);
+        const stop = observeOnce(
+          el,
+          () => {
+            gsap.to(targets, {
+              ...TO[variant],
+              delay,
+              stagger: stagger ?? 0,
+              duration: TO[variant].duration ?? 0.9,
+            });
+          },
+          rootMargin,
+        );
+        return stop;
       });
       // Reduced motion: make sure nothing stays hidden
       mm.add("(prefers-reduced-motion: reduce)", () => {

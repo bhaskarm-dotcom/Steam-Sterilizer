@@ -47,7 +47,7 @@ export function CapabilitiesSection() {
           <Reveal variant="clip" delay={0.1} className="mt-10 overflow-hidden rounded-[28px]">
             <Parallax className="aspect-[16/10]" amount={18}>
               <Image
-                src="/images/products/continuous-steam-sterilizer-4.jpg"
+                src="/images/products/continuous-steam-sterilizer-4.webp"
                 alt="Continuous fluid bed dryer line built by JB Brothers"
                 fill
                 sizes="(min-width: 1024px) 520px, 100vw"

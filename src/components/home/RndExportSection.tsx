@@ -24,7 +24,7 @@ export function RndExportSection() {
           <p className="mt-6 flex-1 leading-relaxed text-steel-600">{rnd}</p>
           <div className="mt-10">
             <Button href="/r-d/" variant="outline">
-              Learn More
+              More on R&amp;D
             </Button>
           </div>
         </Reveal>
@@ -36,7 +36,7 @@ export function RndExportSection() {
           className="relative isolate flex flex-col overflow-hidden rounded-[28px] bg-indigo-900 p-8 text-white sm:p-12"
         >
           <Image
-            src="/images/banners/export.jpg"
+            src="/images/banners/export.webp"
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

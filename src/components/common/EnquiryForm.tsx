@@ -7,6 +7,7 @@ import { buildEnquiryMailto, emptyEnquiry, validateEnquiry, type EnquiryErrors, 
 import { getMenuProducts } from "@/data/products";
 import { company } from "@/data/site-content";
 import { cn } from "@/lib/cn";
+import { track } from "@/lib/track";
 
 const productOptions = getMenuProducts().map((p) => p.name);
 
@@ -14,9 +15,19 @@ const productOptions = getMenuProducts().map((p) => p.name);
  * Accessible enquiry form: native labels, inline errors linked via
  * aria-describedby, error summary focus on submit, validation on blur.
  */
-export function EnquiryForm() {
+interface EnquiryFormProps {
+  /** Pre-selects the product (used on product pages) */
+  defaultProduct?: string;
+  /** "feedback" hides the product field and changes labels/subject */
+  variant?: "enquiry" | "feedback";
+}
+
+export function EnquiryForm({ defaultProduct = "", variant = "enquiry" }: EnquiryFormProps) {
+  const feedback = variant === "feedback";
+  const word = feedback ? "feedback" : "enquiry";
+  const initial: EnquiryValues = { ...emptyEnquiry, product: defaultProduct };
   const uid = useId();
-  const [values, setValues] = useState<EnquiryValues>(emptyEnquiry);
+  const [values, setValues] = useState<EnquiryValues>(initial);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof EnquiryValues, boolean>>>({});
   const [sent, setSent] = useState(false);
@@ -43,7 +54,8 @@ export function EnquiryForm() {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
       return;
     }
-    window.location.href = buildEnquiryMailto(company.email, values);
+    if (!feedback) track("generate_lead", { method: "enquiry_form", product: values.product || undefined });
+    window.location.href = buildEnquiryMailto(company.email, values, variant);
     setSent(true);
   };
 
@@ -82,20 +94,20 @@ export function EnquiryForm() {
           <CheckCircle2 aria-hidden="true" className="mx-auto size-14 text-brand-cyan" />
           <h3 className="mt-6 font-display text-2xl font-bold text-indigo-900">Your email app should now open</h3>
           <p className="mx-auto mt-3 max-w-md text-steel-600">
-            We&apos;ve pre-filled an email to <strong>{company.email}</strong> with your enquiry. Please press send in
+            We&apos;ve pre-filled an email to <strong>{company.email}</strong> with your {word}. Please press send in
             your email app to reach us.
           </p>
           <button
             type="button"
             onClick={() => {
               setSent(false);
-              setValues(emptyEnquiry);
+              setValues(initial);
               setTouched({});
               setErrors({});
             }}
             className="mt-8 min-h-11 font-display text-sm font-bold text-indigo-700 underline underline-offset-4 hover:text-cyan-700"
           >
-            Send another enquiry
+            Send another {word}
           </button>
         </motion.div>
       ) : (
@@ -115,35 +127,37 @@ export function EnquiryForm() {
           <Field label="Phone" type="tel" {...field("phone")} err={errorFor("phone")} autoComplete="tel" />
           <Field label="Company" {...field("company")} err={errorFor("company")} autoComplete="organization" />
 
-          <div className="sm:col-span-2">
-            <label htmlFor={field("product").id} className="mb-2 block text-sm font-bold text-indigo-900">
-              Product of interest
-            </label>
-            <select {...field("product")}>
-              <option value="">Select a product (optional)</option>
-              {productOptions.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
-          </div>
+          {!feedback && (
+            <div className="sm:col-span-2">
+              <label htmlFor={field("product").id} className="mb-2 block text-sm font-bold text-indigo-900">
+                Product of interest
+              </label>
+              <select {...field("product")}>
+                <option value="">Select a product (optional)</option>
+                {productOptions.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           <div className="sm:col-span-2">
-            <Field label="Your requirement" required multiline {...field("message")} err={errorFor("message")} />
+            <Field label={feedback ? "Your feedback" : "Your requirement"} required multiline {...field("message")} err={errorFor("message")} />
           </div>
 
           <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
             <p id={`${uid}-note`} className="text-xs leading-relaxed text-steel-600">
               Fields marked <span aria-hidden="true">*</span>
-              <span className="sr-only">required</span> are required. Submitting opens your email app with this
-              enquiry addressed to {company.email}.
+              <span className="sr-only">required</span> are required. Submitting opens your email app with this {word}{" "}
+              addressed to {company.email}.
             </p>
             <button
               type="submit"
               className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full bg-indigo-700 px-8 font-display text-sm font-bold text-white transition-colors before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-cyan-700 before:transition-transform before:duration-500 hover:before:scale-x-100"
             >
-              Send Enquiry
+              {feedback ? "Send Feedback" : "Send Enquiry"}
               <Send aria-hidden="true" className="size-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </button>
           </div>

@@ -3,6 +3,7 @@ import { Inter, Montserrat } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
+import { Analytics } from "@/components/analytics/Analytics";
 import { company } from "@/data/site-content";
 import "./globals.css";
 
@@ -22,15 +23,14 @@ export const metadata: Metadata = {
     template: `%s | ${company.name}`,
   },
   description:
-    "JB Brothers, Ahmedabad (est. 1945) — manufacturer of steam sterilizers, ETO sterilizers, MBR fumigation machines, blenders, dryers and food processing machinery.",
+    "JB Brothers, Ahmedabad (est. 1945): manufacturer of steam sterilizers, ETO sterilizers, MBR fumigation machines, blenders, dryers and food processing machinery.",
   alternates: { canonical: "/" },
-  icons: { icon: "/images/brand/jb-icon.png", apple: "/images/brand/jb-icon.png" },
   openGraph: {
     type: "website",
     siteName: company.name,
     locale: "en_IN",
     url: "/",
-    images: [{ url: "/images/hero/semi-continuous-steam-sterilizer-plant.jpg", alt: "JB Brothers steam sterilizer" }],
+    images: [{ url: "/og/jb-brothers-og.jpg", width: 1200, height: 630, alt: "JB Brothers semi continuous steam sterilizer" }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -65,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );

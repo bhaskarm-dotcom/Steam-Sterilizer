@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Quote } from "lucide-react";
-import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/common/Button";
 import { mdsDesk } from "@/data/site-content";
@@ -19,17 +19,26 @@ export function MdsDesk() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const split = SplitText.create(".md-lead", { type: "words", aria: "auto" });
-        gsap.fromTo(
-          split.words,
-          { opacity: 0.18 },
-          {
-            opacity: 1,
-            stagger: 0.04,
-            ease: "none",
-            scrollTrigger: { trigger: ".md-lead", start: "top 80%", end: "bottom 45%", scrub: true },
+        // Split lazily (near the viewport) to keep the initial main thread free.
+        let split: SplitText | undefined;
+        const prepare = ScrollTrigger.create({
+          trigger: ".md-lead",
+          start: "top bottom+=300",
+          once: true,
+          onEnter: () => {
+            split = SplitText.create(".md-lead", { type: "words", aria: "hidden" });
+            gsap.fromTo(
+              split.words,
+              { opacity: 0.18 },
+              {
+                opacity: 1,
+                stagger: 0.04,
+                ease: "none",
+                scrollTrigger: { trigger: ".md-lead", start: "top 80%", end: "bottom 45%", scrub: true },
+              },
+            );
           },
-        );
+        });
         gsap.fromTo(
           ".md-bg",
           { yPercent: -12 },
@@ -39,7 +48,10 @@ export function MdsDesk() {
             scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
           },
         );
-        return () => split.revert();
+        return () => {
+          prepare.kill();
+          split?.revert();
+        };
       });
     },
     { scope: root },
@@ -53,7 +65,7 @@ export function MdsDesk() {
       className="relative isolate overflow-hidden bg-indigo-950 py-24 text-white lg:py-40"
     >
       <div aria-hidden="true" className="md-bg absolute -inset-y-[15%] inset-x-0 -z-10">
-        <Image src="/images/hero/spices-banner-1.jpg" alt="" fill sizes="100vw" quality={70} className="object-cover opacity-15" />
+        <Image src="/images/hero/spices-banner-1.webp" alt="" fill sizes="100vw" quality={85} className="object-cover opacity-15" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-indigo-950 via-indigo-950/80 to-indigo-950" />
 

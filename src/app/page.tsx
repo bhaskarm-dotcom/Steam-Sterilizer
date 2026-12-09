@@ -10,7 +10,8 @@ import { ClientsSection } from "@/components/home/ClientsSection";
 import { GallerySection } from "@/components/home/GallerySection";
 import { RndExportSection } from "@/components/home/RndExportSection";
 import { ContactSection } from "@/components/home/ContactSection";
-import { organizationJsonLd } from "@/lib/structured-data";
+import { FaqSection } from "@/components/home/FaqSection";
+import { homeJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -21,7 +22,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c") }}
       />
       <Hero />
       <AboutSection />
@@ -33,6 +34,7 @@ export default function HomePage() {
       <ClientsSection />
       <GallerySection />
       <RndExportSection />
+      <FaqSection />
       <ContactSection />
     </>
   );

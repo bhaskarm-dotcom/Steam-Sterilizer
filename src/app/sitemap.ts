@@ -1,7 +1,14 @@
 import type { MetadataRoute } from "next";
 import { company } from "@/data/site-content";
+import { builtRoutes } from "@/lib/routes";
 
-/** Homepage phase: only built routes are listed. Inner pages are added as they ship. */
+/** Lists only routes that exist (see lib/routes.ts) — grows as pages ship. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${company.url}/`, changeFrequency: "monthly", priority: 1 }];
+  const lastModified = new Date();
+  return [...builtRoutes].map((path) => ({
+    url: `${company.url}${path}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: path === "/" ? 1 : 0.8,
+  }));
 }

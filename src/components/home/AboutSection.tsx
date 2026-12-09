@@ -23,7 +23,7 @@ export function AboutSection() {
           <Reveal variant="clip" className="relative overflow-hidden rounded-[28px]">
             <Parallax className="aspect-[4/5] sm:aspect-[5/5]" amount={16}>
               <Image
-                src="/images/products/batch-steam-sterilizer-chamber.jpg"
+                src="/images/products/batch-steam-sterilizer-chamber.webp"
                 alt="Stainless steel batch steam sterilizer chamber with operator control console"
                 fill
                 sizes="(min-width: 1024px) 600px, 100vw"
@@ -38,7 +38,7 @@ export function AboutSection() {
           >
             <div className="relative aspect-square">
               <Image
-                src="/images/products/steam-sterilizer-1.jpg"
+                src="/images/products/steam-sterilizer-1.webp"
                 alt="Retort steam sterilizer with radial locking door"
                 fill
                 sizes="280px"

@@ -1,4 +1,3 @@
-import { AppLink as Link } from "@/components/common/AppLink";
 import Image from "next/image";
 import { Mail, MapPin, Phone, Printer } from "lucide-react";
 import { footerNavPart1, footerNavPart2 } from "@/data/navigation";
@@ -6,6 +5,7 @@ import { company } from "@/data/site-content";
 import { getMenuProducts, productHref } from "@/data/products";
 import { Reveal } from "@/components/animations/Reveal";
 import { FooterWordmark } from "./FooterWordmark";
+import { FooterLink } from "./FooterLink";
 
 const linkCls =
   "inline-flex min-h-8 items-center text-white/70 transition-colors duration-300 hover:text-white focus-visible:text-white";
@@ -18,7 +18,7 @@ export function Footer() {
         <Reveal stagger={0.1} className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1.3fr]">
           <div>
             <Image
-              src="/images/brand/jb-brothers-logo-white.png"
+              src="/images/brand/jb-brothers-logo-white.webp"
               alt="JB Brothers"
               width={220}
               height={45}
@@ -59,9 +59,9 @@ export function Footer() {
             <ul className="space-y-1.5 text-sm">
               {footerNavPart1.map((l) => (
                 <li key={l.href}>
-                  <Link className={linkCls} href={l.href}>
+                  <FooterLink className={linkCls} href={l.href}>
                     {l.label}
-                  </Link>
+                  </FooterLink>
                 </li>
               ))}
             </ul>
@@ -72,9 +72,9 @@ export function Footer() {
             <ul className="space-y-1.5 text-sm">
               {footerNavPart2.map((l) => (
                 <li key={l.label}>
-                  <Link className={linkCls} href={l.href}>
+                  <FooterLink className={linkCls} href={l.href}>
                     {l.label}
-                  </Link>
+                  </FooterLink>
                 </li>
               ))}
             </ul>
@@ -85,9 +85,9 @@ export function Footer() {
             <ul className="columns-2 gap-6 text-sm">
               {products.map((p) => (
                 <li key={p.slug} className="break-inside-avoid">
-                  <Link className={`${linkCls} py-0.5 leading-snug`} href={productHref(p.slug)}>
+                  <FooterLink className={`${linkCls} py-0.5 leading-snug`} href={productHref(p.slug)}>
                     {p.name}
-                  </Link>
+                  </FooterLink>
                 </li>
               ))}
             </ul>

@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { observeBatch } from "@/lib/observe";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProductCard } from "@/components/common/ProductCard";
 import { getProductsByCategory, productCategories, products, type ProductCategory } from "@/data/products";
@@ -10,9 +11,10 @@ import { cn } from "@/lib/cn";
 
 const INITIAL_VISIBLE = 8;
 
-export function ProductsSection() {
+/** `catalog` = full Products page: all products shown, no section heading (page hero has the H1). */
+export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
   const [category, setCategory] = useState<ProductCategory | "all">("all");
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(catalog);
   const [interacted, setInteracted] = useState(false);
   const reduce = useReducedMotion();
   const gridRef = useRef<HTMLUListElement>(null);
@@ -25,16 +27,11 @@ export function ProductsSection() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        ScrollTrigger.batch(".product-card[data-reveal]", {
-          start: "top 90%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.fromTo(
-              batch,
-              { y: 60, opacity: 0 },
-              { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.08, clearProps: "transform" },
-            ),
-        });
+        const cards = gsap.utils.toArray<HTMLElement>(".product-card[data-reveal]");
+        gsap.set(cards, { y: 60, opacity: 0 });
+        return observeBatch(cards, (batch) =>
+          gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.08, clearProps: "transform" }),
+        );
       });
     },
     { scope: gridRef },
@@ -53,8 +50,14 @@ export function ProductsSection() {
   };
 
   return (
-    <section id="products" aria-labelledby="products-title" className="bg-steel-50 py-24 lg:py-36">
+    <section
+      id={catalog ? "catalog" : "products"}
+      aria-labelledby={catalog ? undefined : "products-title"}
+      aria-label={catalog ? "All products" : undefined}
+      className={catalog ? "bg-steel-50 py-16 lg:py-24" : "bg-steel-50 py-24 lg:py-36"}
+    >
       <div className="container-x">
+        {!catalog && (
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <SectionHeading
             id="products-title"
@@ -68,9 +71,10 @@ export function ProductsSection() {
             }
           />
         </div>
+        )}
 
         <LayoutGroup>
-          <div role="group" aria-label="Filter products by category" className="mt-12 flex flex-wrap gap-2">
+          <div role="group" aria-label="Filter products by category" className={catalog ? "flex flex-wrap gap-2" : "mt-12 flex flex-wrap gap-2"}>
             {productCategories.map((c) => {
               const active = c.id === category;
               return (
@@ -127,7 +131,7 @@ export function ProductsSection() {
           Showing {visible.length} of {list.length} products
         </p>
 
-        {category === "all" && (
+        {category === "all" && !catalog && (
           <div className="mt-12 flex justify-center">
             <button
               type="button"

@@ -2,6 +2,7 @@
 
 import { useRef, type ElementType } from "react";
 import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { observeOnce, REVEAL_MARGIN } from "@/lib/observe";
 
 interface SplitHeadingProps {
   as?: ElementType;
@@ -9,7 +10,6 @@ interface SplitHeadingProps {
   className?: string;
   /** "words" for section titles, "chars" for short display text */
   by?: "words" | "chars";
-  start?: string;
   id?: string;
 }
 
@@ -17,13 +17,16 @@ interface SplitHeadingProps {
  * Masked line/word reveal for section headings (GSAP SplitText).
  * SplitText keeps an aria-label with the original text so screen readers read
  * the heading normally.
+ *
+ * Performance: the DOM split is created lazily, only when the heading scrolls
+ * into view (IntersectionObserver — no layout reads). Splitting a dozen
+ * headings at hydration was the main source of mobile Total Blocking Time.
  */
 export function SplitHeading({
   as: Tag = "h2",
   children,
   className,
   by = "words",
-  start = "top 85%",
   id,
 }: SplitHeadingProps) {
   const ref = useRef<HTMLElement>(null);
@@ -34,22 +37,27 @@ export function SplitHeading({
       if (!el) return;
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const split = SplitText.create(el, {
-          type: by === "chars" ? "words,chars" : "lines,words",
-          mask: by === "chars" ? "words" : "lines",
-          aria: "auto",
-        });
-        const targets = by === "chars" ? split.chars : split.words;
-        gsap.set(el, { opacity: 1 });
-        gsap.from(targets, {
-          yPercent: 110,
-          rotate: by === "chars" ? 6 : 2,
-          duration: 1,
-          ease: "expo.out",
-          stagger: by === "chars" ? 0.018 : 0.06,
-          scrollTrigger: { trigger: el, start, once: true },
-        });
-        return () => split.revert();
+        let split: SplitText | undefined;
+        const stop = observeOnce(el, () => {
+          split = SplitText.create(el, {
+            type: by === "chars" ? "words,chars" : "lines,words",
+            mask: by === "chars" ? "words" : "lines",
+            aria: "auto",
+          });
+          const targets = by === "chars" ? split.chars : split.words;
+          gsap.set(el, { opacity: 1 });
+          gsap.from(targets, {
+            yPercent: 110,
+            rotate: by === "chars" ? 6 : 2,
+            duration: 1,
+            ease: "expo.out",
+            stagger: by === "chars" ? 0.018 : 0.06,
+          });
+        }, REVEAL_MARGIN);
+        return () => {
+          stop();
+          split?.revert();
+        };
       });
     },
     { scope: ref },

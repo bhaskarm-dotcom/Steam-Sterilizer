@@ -34,11 +34,12 @@ export function ProductCard({ product, index, className, reveal }: ProductCardPr
             alt={`${product.name} manufactured by JB Brothers`}
             fill
             sizes="(min-width: 1280px) 300px, (min-width: 768px) 45vw, 90vw"
+            quality={90}
             className="object-contain p-4 mix-blend-multiply transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110"
           />
         ) : (
           <div className="bg-blueprint-light flex h-full flex-col items-center justify-center gap-3 bg-indigo-50">
-            <Image src="/images/brand/jb-icon.png" alt="" width={72} height={72} className="opacity-50" />
+            <Image src="/images/brand/jb-icon.webp" alt="" width={72} height={72} className="opacity-50" />
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700/70">Photo coming soon</span>
           </div>
         )}

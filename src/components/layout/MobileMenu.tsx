@@ -10,6 +10,7 @@ import { company } from "@/data/site-content";
 import { productHref, type Product } from "@/data/products";
 import { useLenis } from "@/components/animations/SmoothScroll";
 import { cn } from "@/lib/cn";
+import { isActivePath, isSamePath } from "@/lib/routes";
 
 interface MobileMenuProps {
   open: boolean;
@@ -94,7 +95,7 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
             className="bg-blueprint absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto bg-indigo-900 text-white"
           >
             <div className="flex h-[84px] shrink-0 items-center justify-between px-5 sm:px-8">
-              <Image src="/images/brand/jb-brothers-logo-white.png" alt="JB Brothers" width={176} height={36} />
+              <Image src="/images/brand/jb-brothers-logo-white.webp" alt="JB Brothers" width={176} height={36} />
               <button
                 ref={closeRef}
                 type="button"
@@ -117,7 +118,10 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                           aria-expanded={productsOpen}
                           aria-controls="mobile-products"
                           onClick={() => setProductsOpen((o) => !o)}
-                          className="flex min-h-14 w-full items-center justify-between font-display text-xl font-bold"
+                          className={cn(
+                            "flex min-h-14 w-full items-center justify-between font-display text-xl font-bold",
+                            isActivePath(pathname, "/products/") && "text-cyan-300",
+                          )}
                         >
                           {nav.label}
                           <ChevronDown
@@ -136,6 +140,17 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                               className="overflow-hidden"
                             >
                               <div className="space-y-5 pb-6">
+                                <Link
+                                  href="/products/"
+                                  onClick={onClose}
+                                  aria-current={isSamePath(pathname, "/products/") ? "page" : undefined}
+                                  className={cn(
+                                    "block py-2 font-bold hover:text-white",
+                                    isSamePath(pathname, "/products/") ? "text-white underline underline-offset-4" : "text-cyan-300",
+                                  )}
+                                >
+                                  View all products →
+                                </Link>
                                 {groups.map((g) => (
                                   <div key={g.id}>
                                     <p className="mb-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-cyan-300">
@@ -147,7 +162,13 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                                           <Link
                                             href={productHref(p.slug)}
                                             onClick={onClose}
-                                            className="block py-2 text-[0.95rem] text-white/75 hover:text-white"
+                                            aria-current={isSamePath(pathname, productHref(p.slug)) ? "page" : undefined}
+                                            className={cn(
+                                              "block py-2 text-[0.95rem] hover:text-white",
+                                              isSamePath(pathname, productHref(p.slug))
+                                                ? "border-l-2 border-cyan-300 pl-3 font-bold text-cyan-300"
+                                                : "text-white/75",
+                                            )}
                                           >
                                             {p.name}
                                           </Link>
@@ -165,10 +186,10 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                       <Link
                         href={nav.href}
                         onClick={onClose}
-                        aria-current={pathname === nav.href ? "page" : undefined}
+                        aria-current={isActivePath(pathname, nav.href) ? "page" : undefined}
                         className={cn(
                           "flex min-h-14 items-center font-display text-xl font-bold transition-colors hover:text-cyan-300",
-                          pathname === nav.href && "text-cyan-300",
+                          isActivePath(pathname, nav.href) && "text-cyan-300",
                         )}
                       >
                         {nav.label}
@@ -186,7 +207,7 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                 className="mt-10 space-y-4 text-sm text-white/75"
               >
                 <Link
-                  href="/#contact"
+                  href="/contact/"
                   onClick={onClose}
                   className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-display font-bold text-white"
                 >

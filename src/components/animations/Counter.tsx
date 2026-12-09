@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { observeOnce } from "@/lib/observe";
 
 interface CounterProps {
   value: number;
@@ -24,19 +25,24 @@ export function Counter({ value, format = true, suffix = "", className }: Counte
       mm.add(MOTION_OK, () => {
         const obj = { n: 0 };
         el.textContent = display(0) + suffix;
-        gsap.to(obj, {
-          n: value,
-          duration: 2,
-          ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          onUpdate: () => {
-            el.textContent = display(obj.n) + suffix;
-          },
-          onComplete: () => {
-            el.textContent = display(value) + suffix;
-          },
-        });
+        const stop = observeOnce(
+          el,
+          () =>
+            gsap.to(obj, {
+              n: value,
+              duration: 2,
+              ease: "power2.out",
+              onUpdate: () => {
+                el.textContent = display(obj.n) + suffix;
+              },
+              onComplete: () => {
+                el.textContent = display(value) + suffix;
+              },
+            }),
+          "0px 0px -10% 0px",
+        );
         return () => {
+          stop();
           el.textContent = display(value) + suffix;
         };
       });

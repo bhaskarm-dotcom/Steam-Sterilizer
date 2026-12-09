@@ -48,15 +48,18 @@ export function validateEnquiry(values: EnquiryValues): EnquiryErrors {
     if (!PHONE_RE.test(phone) || digits < 7 || digits > 15) errors.phone = "Please enter a valid phone number.";
   }
 
-  if (!message) errors.message = "Please tell us about your requirement.";
+  if (!message) errors.message = "Please enter your message.";
   else if (message.length < 10) errors.message = "Message must be at least 10 characters.";
   else if (message.length > 2000) errors.message = "Message must be 2000 characters or fewer.";
 
   return errors;
 }
 
-export function buildEnquiryMailto(to: string, v: EnquiryValues): string {
-  const subject = `Website enquiry${v.product ? ` – ${v.product}` : ""} – ${v.name.trim()}`;
+export function buildEnquiryMailto(to: string, v: EnquiryValues, kind: "enquiry" | "feedback" = "enquiry"): string {
+  const subject =
+    kind === "feedback"
+      ? `Website feedback – ${v.name.trim()}`
+      : `Website enquiry${v.product ? ` – ${v.product}` : ""} – ${v.name.trim()}`;
   const lines: (string | null)[] = [
     `Name: ${v.name.trim()}`,
     `Email: ${v.email.trim()}`,

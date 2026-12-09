@@ -23,17 +23,26 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) return;
 
-    const instance = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -80 } });
-    instance.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => instance.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- expose instance to context after mount
-    setLenis(instance);
+    let instance: Lenis | null = null;
+    const tick = (time: number) => instance?.raf(time * 1000);
+
+    // Start after the browser is idle so it doesn't compete with hydration / the hero timeline.
+    const start = () => {
+      instance = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -80 } });
+      instance.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      setLenis(instance);
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 1500 })
+      : window.setTimeout(start, 300);
 
     return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       gsap.ticker.remove(tick);
-      instance.destroy();
+      instance?.destroy();
       setLenis(null);
     };
   }, []);

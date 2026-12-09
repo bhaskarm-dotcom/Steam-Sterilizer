@@ -10,6 +10,7 @@ import { headerNav } from "@/data/navigation";
 import { company } from "@/data/site-content";
 import { getMenuProducts, productCategories, productHref, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
+import { isActivePath, isSamePath } from "@/lib/routes";
 import { MobileMenu } from "./MobileMenu";
 
 const menuProducts = getMenuProducts();
@@ -39,7 +40,8 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = scrolled || productsOpen;
+  // Header style depends on scroll position only — opening Products must not shift the bar (same as other items)
+  const solid = scrolled;
 
   return (
     <>
@@ -81,18 +83,18 @@ export function Header() {
         >
           <Link href="/" className="relative block h-9 w-[176px] shrink-0 sm:h-10 sm:w-[196px]" aria-label="JB Brothers — Home">
             <Image
-              src="/images/brand/jb-brothers-logo-white.png"
+              src="/images/brand/jb-brothers-logo-white.webp"
               alt=""
               fill
-              priority
+              fetchPriority="high"
               sizes="200px"
               className={cn("object-contain object-left transition-opacity duration-500", solid ? "opacity-0" : "opacity-100")}
             />
             <Image
-              src="/images/brand/jb-brothers-logo.png"
+              src="/images/brand/jb-brothers-logo.webp"
               alt=""
               fill
-              priority
+              loading="eager"
               sizes="200px"
               className={cn("object-contain object-left transition-opacity duration-500", solid ? "opacity-100" : "opacity-0")}
             />
@@ -105,13 +107,15 @@ export function Header() {
                   <ProductsMenu
                     key={item.label}
                     label={item.label}
+                    active={isActivePath(pathname, "/products/")}
+                    pathname={pathname}
                     open={productsOpen}
                     setOpen={setProductsOpen}
                     solid={solid}
                   />
                 ) : (
                   <li key={item.label}>
-                    <NavLink href={item.href} active={pathname === item.href} solid={solid}>
+                    <NavLink href={item.href} active={isActivePath(pathname, item.href)} solid={solid}>
                       {item.label}
                     </NavLink>
                   </li>
@@ -122,7 +126,7 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/#contact"
+              href="/contact/"
               className={cn(
                 "hidden min-h-11 items-center whitespace-nowrap rounded-full px-5 font-display 2xl:px-6 text-sm font-bold transition-colors duration-300 sm:inline-flex",
                 solid
@@ -188,11 +192,15 @@ function NavLink({
 
 function ProductsMenu({
   label,
+  active,
+  pathname,
   open,
   setOpen,
   solid,
 }: {
   label: string;
+  active: boolean;
+  pathname: string;
   open: boolean;
   setOpen: (v: boolean) => void;
   solid: boolean;
@@ -200,11 +208,14 @@ function ProductsMenu({
   const reduce = useReducedMotion();
   const panelId = useId();
   const closeTimer = useRef<number | undefined>(undefined);
-  const [preview, setPreview] = useState<Product>(menuProducts[0]);
+  const current = menuProducts.find((p) => isSamePath(pathname, productHref(p.slug)));
+  const [preview, setPreview] = useState<Product>(current ?? menuProducts[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const openNow = () => {
     window.clearTimeout(closeTimer.current);
+    // Preview starts on the product being viewed
+    if (!open) setPreview(current ?? menuProducts[0]);
     setOpen(true);
   };
   const closeSoon = () => {
@@ -247,6 +258,14 @@ function ProductsMenu({
           aria-hidden="true"
           className={cn("size-4 transition-transform duration-300", open && "rotate-180")}
         />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-2.5 bottom-1.5 h-[2px] origin-left bg-brand-cyan transition-transform duration-500 ease-[var(--ease-out-expo)] 2xl:inset-x-3",
+            active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+          )}
+        />
+        {active && <span className="sr-only">(current section)</span>}
       </button>
 
       <AnimatePresence>
@@ -272,23 +291,48 @@ function ProductsMenu({
                       {g.label}
                     </p>
                     <ul className="space-y-1">
-                      {g.items.map((p) => (
-                        <li key={p.slug}>
-                          <Link
-                            href={productHref(p.slug)}
-                            onMouseEnter={() => setPreview(p)}
-                            onFocus={() => setPreview(p)}
-                            onClick={() => setOpen(false)}
-                            className="group/link flex items-center gap-2 py-1.5 text-sm text-steel-600 transition-colors hover:text-indigo-700"
-                          >
-                            <span className="h-px w-0 bg-brand-cyan transition-all duration-300 group-hover/link:w-3" />
-                            {p.name}
-                          </Link>
-                        </li>
-                      ))}
+                      {g.items.map((p) => {
+                        const isCurrent = p.slug === current?.slug;
+                        return (
+                          <li key={p.slug}>
+                            <Link
+                              href={productHref(p.slug)}
+                              aria-current={isCurrent ? "page" : undefined}
+                              onMouseEnter={() => setPreview(p)}
+                              onFocus={() => setPreview(p)}
+                              onClick={() => setOpen(false)}
+                              className={cn(
+                                "group/link flex items-center gap-2 py-1.5 text-sm transition-colors hover:text-indigo-700",
+                                isCurrent ? "font-bold text-indigo-700" : "text-steel-600",
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "h-[2px] shrink-0 bg-brand-cyan transition-all duration-300",
+                                  isCurrent ? "w-3" : "w-0 group-hover/link:w-3",
+                                )}
+                              />
+                              {p.name}
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </motion.div>
                 ))}
+                <div className="col-span-4 border-t border-steel-100 pt-5">
+                  <Link
+                    href="/products/"
+                    aria-current={isSamePath(pathname, "/products/") ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "inline-flex min-h-11 items-center gap-2 font-display text-sm font-bold hover:text-cyan-700",
+                      isSamePath(pathname, "/products/") ? "text-cyan-700 underline decoration-2 underline-offset-8" : "text-indigo-700",
+                    )}
+                  >
+                    View all products <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
               <div className="relative overflow-hidden rounded-2xl bg-steel-50">
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -304,7 +348,7 @@ function ProductsMenu({
                       <Image src={preview.image} alt="" fill sizes="280px" className="object-cover" />
                     ) : (
                       <div className="flex h-full items-center justify-center bg-indigo-50 p-10">
-                        <Image src="/images/brand/jb-icon.png" alt="" width={96} height={96} className="opacity-40" />
+                        <Image src="/images/brand/jb-icon.webp" alt="" width={96} height={96} className="opacity-40" />
                       </div>
                     )}
                   </motion.div>
