@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const LenisContext = createContext<Lenis | null>(null);
@@ -45,6 +46,21 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       instance?.destroy();
       setLenis(null);
     };
+  }, []);
+
+  // Scrubbed ScrollTriggers (parallax) measure positions once; re-measure after
+  // client navigation (page height changes, layout-level footer stays mounted)
+  // and after everything (images/fonts) has loaded.
+  const pathname = usePathname();
+  useEffect(() => {
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
+  useEffect(() => {
+    const onLoad = () => ScrollTrigger.refresh();
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
   }, []);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;

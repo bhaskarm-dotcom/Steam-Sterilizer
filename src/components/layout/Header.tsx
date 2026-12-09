@@ -21,20 +21,12 @@ const groups = productCategories
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const lastY = useRef(0);
 
+  // Sticky header: always visible; only its style changes once the page is scrolled.
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      // Hide when scrolling down past the hero, show on any upward scroll
-      setHidden(y > 480 && y > lastY.current + 4);
-      if (y < lastY.current - 4 || y <= 480) setHidden(false);
-      lastY.current = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -47,9 +39,8 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
           solid ? "bg-white/90 shadow-[0_8px_30px_-12px_rgb(17_14_43/0.25)] backdrop-blur-xl" : "bg-transparent",
-          hidden && !productsOpen && !mobileOpen ? "-translate-y-full" : "translate-y-0",
         )}
       >
         {/* Top contact strip — collapses when scrolled */}
