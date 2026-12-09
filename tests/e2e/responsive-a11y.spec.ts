@@ -18,6 +18,25 @@ test.describe("Responsive", () => {
   }
 });
 
+test.describe("Header fit", () => {
+  test.skip(({ isMobile }) => isMobile, "runs once in desktop project");
+
+  // Around the 1280px switch to the full desktop menu, every item and the CTA must fit.
+  for (const width of [1024, 1279, 1280, 1290, 1366, 1440, 1535, 1536, 1920]) {
+    test(`header fits without clipping at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const { overflow, ctaRight } = await page.evaluate(() => {
+        const row = document.querySelector("header .container-x.flex.items-center.justify-between")!;
+        const cta = [...document.querySelectorAll("header a")].find((a) => a.textContent?.trim() === "Contact Us")!;
+        return { overflow: row.scrollWidth - row.clientWidth, ctaRight: cta.getBoundingClientRect().right };
+      });
+      expect(overflow).toBeLessThanOrEqual(0);
+      expect(ctaRight).toBeLessThanOrEqual(width);
+    });
+  }
+});
+
 test.describe("Accessibility (axe)", () => {
   test("homepage has no WCAG 2.2 A/AA violations", async ({ browser }, testInfo) => {
     // Reduced motion → content rendered in its final state, so contrast is measured accurately.

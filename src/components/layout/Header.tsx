@@ -75,7 +75,7 @@ export function Header() {
 
         <div
           className={cn(
-            "container-x flex items-center justify-between gap-6 transition-[height] duration-500",
+            "container-x flex items-center justify-between gap-4 transition-[height] duration-500 2xl:gap-6",
             solid ? "h-[72px]" : "h-[84px]",
           )}
         >
@@ -99,7 +99,7 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-1 xl:gap-2">
+            <ul className="flex items-center 2xl:gap-2">
               {headerNav.map((item) =>
                 item.hasProductMenu ? (
                   <ProductsMenu
@@ -124,7 +124,7 @@ export function Header() {
             <Link
               href="/#contact"
               className={cn(
-                "hidden min-h-11 items-center whitespace-nowrap rounded-full px-6 font-display text-sm font-bold transition-colors duration-300 sm:inline-flex",
+                "hidden min-h-11 items-center whitespace-nowrap rounded-full px-5 font-display 2xl:px-6 text-sm font-bold transition-colors duration-300 sm:inline-flex",
                 solid
                   ? "bg-indigo-700 text-white hover:bg-cyan-700"
                   : "bg-white text-indigo-900 hover:bg-cyan-700 hover:text-white",
@@ -170,7 +170,7 @@ function NavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative inline-flex min-h-11 items-center px-3 font-display text-[0.8rem] font-bold uppercase tracking-[0.08em] transition-colors duration-300",
+        "group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.04em] transition-colors duration-300 2xl:px-3 2xl:tracking-[0.08em]",
         solid ? "text-indigo-900 hover:text-cyan-700" : "text-white hover:text-cyan-300",
       )}
     >
@@ -178,7 +178,7 @@ function NavLink({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-3 bottom-1.5 h-[2px] origin-left bg-brand-cyan transition-transform duration-500 ease-[var(--ease-out-expo)]",
+          "absolute inset-x-2.5 bottom-1.5 h-[2px] 2xl:inset-x-3 origin-left bg-brand-cyan transition-transform duration-500 ease-[var(--ease-out-expo)]",
           active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
         )}
       />
@@ -238,7 +238,7 @@ function ProductsMenu({
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
         className={cn(
-          "group relative inline-flex min-h-11 items-center gap-1 px-3 font-display text-[0.8rem] font-bold uppercase tracking-[0.08em] transition-colors duration-300",
+          "group relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.04em] transition-colors duration-300 2xl:px-3 2xl:tracking-[0.08em]",
           solid ? "text-indigo-900 hover:text-cyan-700" : "text-white hover:text-cyan-300",
         )}
       >
