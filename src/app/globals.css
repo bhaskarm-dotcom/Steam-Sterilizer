@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+ * JB Brothers design tokens.
+ * Brand colours sampled from the original logo PNG:
+ *   Indigo #393185 (wordmark + frame)   Cyan #009AD3 ("JB" monogram)
+ * Tints/shades are derived from those two colours only.
+ */
+@theme {
+  --color-brand-indigo: #393185;
+  --color-brand-cyan: #009ad3;
+
+  --color-indigo-950: #110e2b;
+  --color-indigo-900: #1b163f;
+  --color-indigo-800: #262059;
+  --color-indigo-700: #393185;
+  --color-indigo-600: #4a41a3;
+  --color-indigo-100: #e9e8f5;
+  --color-indigo-50: #f5f4fb;
+
+  --color-cyan-700: #00719b; /* AA text on white */
+  --color-cyan-500: #009ad3;
+  --color-cyan-300: #5cc6ee;
+  --color-cyan-100: #dcf2fb;
+
+  --color-steel-50: #f6f7f9;
+  --color-steel-100: #eceef2;
+  --color-steel-200: #d9dde4;
+  --color-steel-400: #8a93a3;
+  --color-steel-600: #4b5363;
+  --color-steel-900: #161a22;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white font-sans text-steel-900 antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-cyan-500);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-display text-xs font-bold uppercase tracking-[0.22em];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[2px] w-8 bg-current;
+  }
+  /* Thin technical grid used as a background texture in dark sections */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .bg-blueprint-light {
+    background-image:
+      linear-gradient(to right, rgb(57 49 133 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(57 49 133 / 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/* ---------- Animation system support ---------- */
+
+/*
+ * Elements animated by GSAP start hidden only when JS is running
+ * (the `js` class is set in <head> before paint). Without JS — or with
+ * reduced motion — content is always visible.
+ */
+html.js:not(.reduce-motion) [data-reveal],
+html.js:not(.reduce-motion) [data-reveal-stagger] > * {
+  opacity: 0;
+}
+html.js:not(.reduce-motion) [data-hero-hidden] {
+  visibility: hidden;
+}
+
+/* Split-text helpers */
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-char,
+.split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Client logo marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100% !important;
+  }
+}
