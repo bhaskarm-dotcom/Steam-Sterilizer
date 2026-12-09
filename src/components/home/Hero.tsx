@@ -76,7 +76,7 @@ export function Hero() {
             <SplitChars text="Food Processing" />{" "}
             <SplitChars text="Machinery" offset={14} className="text-brand-cyan" />
           </h1>
-          <p className="hero-anim-up mt-8 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl" style={delay(0.75)}>
+          <p className="hero-anim-lcp mt-8 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
             Steam sterilizers, fumigation, blending, drying and food-handling machinery — designed and
             manufactured by JB Brothers in Ahmedabad, Gujarat.
           </p>

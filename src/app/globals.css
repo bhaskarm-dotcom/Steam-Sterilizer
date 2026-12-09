@@ -147,6 +147,16 @@ html.js:not(.reduce-motion) [data-reveal-stagger] > * {
 .hero-anim-up {
   animation: hero-up 0.9s var(--ease-out-expo) var(--d, 0s) backwards;
 }
+/* For the LCP text block: slides in but is never transparent or delayed, so it
+   counts as painted on first paint (an opacity-0 start delays LCP until it fades in). */
+@keyframes hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+.hero-anim-lcp {
+  animation: hero-rise 0.9s var(--ease-out-expo);
+}
 .hero-anim-bg {
   animation: hero-bg 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
@@ -220,6 +230,7 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
   .hero-anim-up,
+  .hero-anim-lcp,
   .hero-anim-bg,
   .hero-anim-figure,
   .hero-anim-figure img,
