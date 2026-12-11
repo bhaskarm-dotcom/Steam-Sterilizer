@@ -64,29 +64,27 @@ export function ProductShowcase() {
               <Link
                 href={productHref(item.slug)}
                 className={cn(
-                  "group relative block h-full overflow-hidden rounded-[28px] bg-white",
+                  "group relative block h-full overflow-hidden rounded-[28px] border border-steel-200 bg-white transition-[box-shadow,border-color] duration-500 hover:border-brand-cyan/50 hover:shadow-[0_30px_60px_-25px_rgb(57_49_133/0.4)]",
                   i === 0 ? "min-h-[420px] lg:min-h-[560px]" : "min-h-[270px]",
                 )}
               >
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  quality={85}
-                  sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
-                  className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-indigo-950/80 via-indigo-950/10 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-                  <h3 className={cn("font-display font-bold leading-snug text-white", i === 0 ? "text-2xl" : "text-lg")}>
+                <div className="absolute inset-0 bottom-[72px]">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    quality={85}
+                    sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                    className="object-contain p-5 mix-blend-multiply transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                  />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 flex h-[72px] items-center justify-between gap-4 border-t border-steel-100 bg-white px-6">
+                  <h3 className={cn("font-display font-bold leading-snug text-indigo-900", i === 0 ? "text-lg" : "text-base")}>
                     {item.name}
                   </h3>
                   <span
                     aria-hidden="true"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-indigo-900 transition-colors duration-300 group-hover:bg-brand-cyan group-hover:text-white"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-700 transition-colors duration-300 group-hover:bg-indigo-700 group-hover:text-white"
                   >
                     <ArrowUpRight className="size-4" />
                   </span>

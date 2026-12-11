@@ -313,7 +313,7 @@ function ProductsMenu({
                   </Link>
                 </div>
               </div>
-              <div className="relative overflow-hidden rounded-2xl bg-steel-50">
+              <div className="relative overflow-hidden rounded-2xl border border-steel-200 bg-white">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={preview.slug}
@@ -324,7 +324,7 @@ function ProductsMenu({
                     className="absolute inset-0"
                   >
                     {preview.image ? (
-                      <Image src={preview.image} alt="" fill sizes="280px" className="object-cover" />
+                      <Image src={preview.image} alt="" fill sizes="280px" className="object-contain p-4 pb-16 mix-blend-multiply" />
                     ) : (
                       <div className="flex h-full items-center justify-center bg-indigo-50 p-10">
                         <Image src="/images/brand/jb-icon.webp" alt="" width={96} height={96} className="opacity-40" />
@@ -332,8 +332,8 @@ function ProductsMenu({
                     )}
                   </motion.div>
                 </AnimatePresence>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-indigo-950/90 to-transparent p-5 pt-16">
-                  <p className="font-display text-sm font-bold text-white">{preview.name}</p>
+                <div className="absolute inset-x-0 bottom-0 border-t border-steel-100 bg-white p-4">
+                  <p className="font-display text-sm font-bold text-indigo-900">{preview.name}</p>
                 </div>
               </div>
             </div>
