@@ -57,7 +57,7 @@ export function IndustriesSection() {
                     <span>
                       <span
                         className={cn(
-                          "block font-display text-[clamp(1.6rem,3.4vw,2.75rem)] font-extrabold leading-tight transition-[color,transform] duration-500 ease-[var(--ease-out-expo)]",
+                          "block font-display text-[clamp(1.6rem,3.4vw,2.75rem)] font-bold leading-tight transition-[color,transform] duration-500 ease-[var(--ease-out-expo)]",
                           isActive ? "translate-x-2 text-white" : "text-white/55 group-hover:text-white/80",
                         )}
                       >
@@ -110,7 +110,7 @@ export function IndustriesSection() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
                   {String(active + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
                 </p>
-                <p className="mt-2 font-display text-3xl font-extrabold">{current.title}</p>
+                <p className="mt-2 font-display text-3xl font-bold">{current.title}</p>
               </div>
             </div>
           </Reveal>

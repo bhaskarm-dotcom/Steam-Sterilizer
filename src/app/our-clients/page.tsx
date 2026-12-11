@@ -23,7 +23,7 @@ export default function ClientsPage() {
       />
       <section aria-labelledby="logos-title" className="py-20 lg:py-24">
         <div className="container-x">
-          <Reveal as="h2" id="logos-title" className="font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+          <Reveal as="h2" id="logos-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             Food &amp; spice industry clients
           </Reveal>
           <Reveal as="ul" stagger={0.04} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -37,7 +37,7 @@ export default function ClientsPage() {
       </section>
       <section aria-labelledby="register-title" className="bg-steel-50 py-20 lg:py-24">
         <div className="container-x">
-          <Reveal as="h2" id="register-title" className="mb-8 font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+          <Reveal as="h2" id="register-title" className="mb-8 font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             Valued client list
           </Reveal>
           <ClientList />

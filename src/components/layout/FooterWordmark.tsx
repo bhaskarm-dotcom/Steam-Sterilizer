@@ -38,7 +38,7 @@ export function FooterWordmark() {
   return (
     <div ref={ref} aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
       <p
-        className="wordmark -mb-[0.18em] whitespace-nowrap text-center font-display font-black leading-none tracking-tighter text-transparent"
+        className="wordmark -mb-[0.18em] whitespace-nowrap text-center font-display font-bold leading-none tracking-tighter text-transparent"
         style={{ fontSize: "clamp(2.5rem, 11.5vw, 13rem)", WebkitTextStroke: "1px rgb(92 198 238 / 0.35)" }}
       >
         JB BROTHERS

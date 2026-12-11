@@ -35,7 +35,7 @@ export function SectionHeading({
       <SplitHeading
         id={id}
         className={cn(
-          "text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold leading-[1.05]",
+          "text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.05]",
           dark ? "text-white" : "text-indigo-900",
         )}
       >

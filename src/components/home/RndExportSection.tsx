@@ -18,7 +18,7 @@ export function RndExportSection() {
             <FlaskConical aria-hidden="true" className="size-7" />
           </span>
           <p className="eyebrow mt-10 text-cyan-700">R &amp; D</p>
-          <h2 id="rnd-title" className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-tight text-indigo-900">
+          <h2 id="rnd-title" className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight text-indigo-900">
             Research and Development
           </h2>
           <p className="mt-6 flex-1 leading-relaxed text-steel-600">{rnd}</p>
@@ -47,7 +47,7 @@ export function RndExportSection() {
             <Globe2 aria-hidden="true" className="size-7" />
           </span>
           <p className="eyebrow mt-10 text-cyan-300">Export</p>
-          <h2 id="export-title" className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-tight">
+          <h2 id="export-title" className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight">
             Enquiries from various parts of the world
           </h2>
           <p className="mt-6 leading-relaxed text-white/75">{exportContent.text}</p>

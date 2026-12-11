@@ -14,7 +14,6 @@ export function FooterLink({ href, className, children }: { href: string; classN
       aria-current={active ? "page" : undefined}
       className={cn(className, active && "font-bold text-cyan-300")}
     >
-      {active && <span aria-hidden="true" className="mr-2 inline-block h-[2px] w-3 bg-cyan-300 align-middle" />}
       {children}
     </Link>
   );

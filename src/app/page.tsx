@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
+import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ProductsSection } from "@/components/home/ProductsSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
@@ -25,6 +26,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <ProductShowcase />
       <AboutSection />
       <ProductsSection />
       <IndustriesSection />

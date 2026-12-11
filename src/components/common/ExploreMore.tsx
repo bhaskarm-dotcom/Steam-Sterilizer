@@ -28,7 +28,7 @@ export function ExploreMore({ current }: { current: string }) {
             <Reveal as="p" variant="fade" className="eyebrow text-cyan-700">
               Explore JB Brothers
             </Reveal>
-            <Reveal as="h2" id="explore-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-extrabold text-indigo-900">
+            <Reveal as="h2" id="explore-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-bold text-indigo-900">
               Learn more about our company
             </Reveal>
           </div>

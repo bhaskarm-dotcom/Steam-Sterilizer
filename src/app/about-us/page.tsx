@@ -59,7 +59,7 @@ export default function AboutPage() {
           <Reveal as="p" variant="fade" className="eyebrow text-cyan-300">
             Company Profile
           </Reveal>
-          <Reveal as="h2" id="profile-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-extrabold">
+          <Reveal as="h2" id="profile-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-bold">
             JB Brothers at a glance
           </Reveal>
           <Reveal stagger={0.1} className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-3">
@@ -69,7 +69,7 @@ export default function AboutPage() {
               { value: company.constructedAreaSqFt, format: true, label: "Sq.ft. Constructed Area" },
             ].map((s) => (
               <div key={s.label} className="bg-indigo-900 p-8 lg:p-10">
-                <Counter value={s.value} format={s.format} className="font-display text-5xl font-black text-cyan-300" />
+                <Counter value={s.value} format={s.format} className="font-display text-5xl font-bold text-cyan-300" />
                 <p className="mt-3 text-white/70">{s.label}</p>
               </div>
             ))}
@@ -99,7 +99,7 @@ export default function AboutPage() {
           <Reveal as="p" variant="fade" className="eyebrow text-cyan-700">
             Achievements
           </Reveal>
-          <Reveal as="h2" id="awards-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-extrabold text-indigo-900">
+          <Reveal as="h2" id="awards-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-bold text-indigo-900">
             Recognised for engineering excellence
           </Reveal>
           <Reveal as="ul" stagger={0.12} className="mt-12 grid gap-5 md:grid-cols-3">

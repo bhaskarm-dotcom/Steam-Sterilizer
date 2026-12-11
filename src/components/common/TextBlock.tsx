@@ -22,7 +22,7 @@ export function TextBlock({ eyebrow, title, paragraphs, lead = false, className,
         </Reveal>
       )}
       {title && (
-        <Reveal as="h2" id={id} className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-extrabold leading-tight text-indigo-900">
+        <Reveal as="h2" id={id} className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-bold leading-tight text-indigo-900">
           {title}
         </Reveal>
       )}

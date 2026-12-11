@@ -51,7 +51,7 @@ export function AboutSection() {
             delay={0.45}
             className="absolute -left-3 top-8 rounded-2xl bg-indigo-700 px-6 py-5 text-white shadow-xl sm:-left-8"
           >
-            <p className="font-display text-4xl font-black leading-none">{company.established}</p>
+            <p className="font-display text-4xl font-bold leading-none">{company.established}</p>
             <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Established</p>
           </Reveal>
         </div>
@@ -77,7 +77,7 @@ export function AboutSection() {
                   value={s.value}
                   format={s.format}
                   suffix={s.suffix}
-                  className="font-display text-[clamp(2rem,3.6vw,3rem)] font-black leading-none text-indigo-700"
+                  className="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-none text-indigo-700"
                 />
                 <p className="mt-2 text-sm text-steel-600">{s.label}</p>
               </div>

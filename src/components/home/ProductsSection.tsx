@@ -84,14 +84,14 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
                   aria-pressed={active}
                   onClick={() => choose(c.id)}
                   className={cn(
-                    "relative min-h-11 rounded-full px-5 text-sm font-bold transition-colors duration-300",
+                    "relative min-h-11 rounded-btn px-5 text-sm font-bold transition-colors duration-300",
                     active ? "text-white" : "text-indigo-900 hover:text-cyan-700",
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="product-filter-pill"
-                      className="absolute inset-0 -z-0 rounded-full bg-indigo-700"
+                      className="absolute inset-0 -z-0 rounded-btn bg-indigo-700"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}
@@ -140,7 +140,7 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
                 setExpanded((e) => !e);
               }}
               aria-expanded={expanded}
-              className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-indigo-700/30 px-8 font-display text-sm font-bold text-indigo-800 transition-colors duration-300 hover:bg-indigo-700 hover:text-white"
+              className="group inline-flex min-h-12 items-center gap-3 rounded-btn border border-indigo-700/30 px-8 font-display text-sm font-bold text-indigo-800 transition-colors duration-300 hover:bg-indigo-700 hover:text-white"
             >
               {expanded ? "Show fewer products" : `View all ${products.length} products`}
             </button>

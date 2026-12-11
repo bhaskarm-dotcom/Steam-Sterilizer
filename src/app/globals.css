@@ -7,6 +7,9 @@
  * Tints/shades are derived from those two colours only.
  */
 @theme {
+  /* Button corner radius — matches the rounded frame of the JB logo mark */
+  --radius-btn: 0.625rem;
+
   --color-brand-indigo: #393185;
   --color-brand-cyan: #009ad3;
 
@@ -73,10 +76,6 @@
   }
   .eyebrow {
     @apply inline-flex items-center gap-3 font-display text-xs font-bold uppercase tracking-[0.22em];
-  }
-  .eyebrow::before {
-    content: "";
-    @apply inline-block h-[2px] w-8 bg-current;
   }
   /* Thin technical grid used as a background texture in dark sections */
   .bg-blueprint {

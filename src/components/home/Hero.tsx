@@ -3,19 +3,11 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { AppLink as Link } from "@/components/common/AppLink";
-import { ArrowDown } from "lucide-react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { Button } from "@/components/common/Button";
 import { SplitChars } from "@/components/animations/SplitChars";
 import { company } from "@/data/site-content";
 import { productHref } from "@/data/products";
-
-/** The three machines featured on the live homepage, in the live order (03 → 01). */
-const featured = [
-  { no: "01", name: "Continues Steam Sterlizer", slug: "continuous-steam-sterilizer-with-dryer", image: "/images/products/continuous-steam-sterilizer-3.webp" },
-  { no: "02", name: "Batch Steam Sterlizer", slug: "batch-steam-sterilizer-2", image: "/images/products/batch-steam-sterilizer.webp" },
-  { no: "03", name: "Semi Continues Steam Sterlizer", slug: "semi-continues-steam-sterllizer", image: "/images/products/769A5317-photo.webp" },
-];
 
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
@@ -42,7 +34,7 @@ export function Hero() {
     <section
       ref={root}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-indigo-950 text-white"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white text-indigo-950"
     >
       {/* Background: original homepage slider photograph, darkened */}
       <div className="hero-anim-bg absolute inset-0 -z-20">
@@ -54,29 +46,29 @@ export function Hero() {
           sizes="100vw"
           quality={60}
           loading="eager"
-          className="object-cover opacity-30"
+          className="object-cover opacity-[0.08]"
         />
         </div>
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgb(0_154_211/0.28),transparent_55%),linear-gradient(100deg,var(--color-indigo-950)_30%,rgb(17_14_43/0.75)_60%,rgb(17_14_43/0.5))]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgb(0_154_211/0.14),transparent_55%),linear-gradient(100deg,#ffffff_30%,rgb(241_245_251)_100%)]"
       />
-      <div aria-hidden="true" className="bg-blueprint absolute inset-0 -z-10 opacity-60" />
+      <div aria-hidden="true" className="bg-blueprint-light absolute inset-0 -z-10" />
 
       <div className="container-x grid flex-1 items-center gap-12 pt-36 pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:pt-40">
         <div className="hero-copy max-w-2xl">
-          <p className="hero-anim-up eyebrow mb-6 text-cyan-300" style={delay(0.2)}>
+          <p className="hero-anim-up eyebrow mb-6 text-cyan-700" style={delay(0.2)}>
             Est. {company.established} · Ahmedabad, India
           </p>
           <h1
             id="hero-title"
-            className="font-display text-[clamp(2rem,10vw,5.25rem)] lg:text-[clamp(3rem,5.6vw,5.25rem)] font-black uppercase leading-[0.92] tracking-tight"
+            className="font-display text-[clamp(2rem,10vw,5.25rem)] lg:text-[clamp(3rem,5.6vw,5.25rem)] font-bold uppercase leading-[0.92] tracking-tight"
           >
             <SplitChars text="Food Processing" />{" "}
             <SplitChars text="Machinery" offset={14} className="text-brand-cyan" />
           </h1>
-          <p className="hero-anim-lcp mt-8 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
+          <p className="hero-anim-lcp mt-8 max-w-xl text-lg leading-relaxed text-indigo-950/75 sm:text-xl">
             Steam sterilizers, fumigation, blending, drying and food-handling machinery — designed and
             manufactured by JB Brothers in Ahmedabad, Gujarat.
           </p>
@@ -84,7 +76,7 @@ export function Hero() {
             <Button href="/#products" variant="primary">
               Explore Products
             </Button>
-            <Button href="/contact/" variant="outline-light">
+            <Button href="/contact/" variant="outline">
               Contact Us
             </Button>
           </div>
@@ -106,15 +98,15 @@ export function Hero() {
                 className="object-cover object-top"
               />
             </div>
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-indigo-950/70 via-transparent to-transparent" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-indigo-950/30 via-transparent to-transparent" />
           </div>
 
           <Link
             href={productHref("semi-continues-steam-sterllizer")}
-            className="hero-anim-pop absolute -left-4 bottom-10 max-w-[220px] rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xl transition-colors hover:bg-white/20 sm:-left-10"
+            className="hero-anim-pop absolute -left-4 bottom-10 max-w-[220px] rounded-2xl border border-indigo-900/10 bg-white/90 p-4 text-indigo-950 shadow-lg shadow-indigo-900/10 backdrop-blur-xl transition-colors hover:bg-white sm:-left-10"
             style={delay(1.4)}
           >
-            <span className="block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-cyan-300">Featured</span>
+            <span className="block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-cyan-700">Featured</span>
             <span className="mt-1 block font-display text-sm font-bold leading-snug">Semi Continues Steam Sterllizer</span>
           </Link>
           <div
@@ -122,44 +114,9 @@ export function Hero() {
             style={delay(1.55)}
           >
             <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-indigo-950">Since</span>
-            <span className="font-display text-3xl font-black leading-none text-indigo-950">{company.established}</span>
+            <span className="font-display text-3xl font-bold leading-none text-indigo-950">{company.established}</span>
           </div>
         </div>
-      </div>
-
-      {/* Featured strip — mirrors the live homepage 01/02/03 boxes */}
-      <div className="container-x pb-10">
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {featured.map((f, i) => (
-            <li key={f.no} className="hero-anim-up" style={delay(1.1 + i * 0.1)}>
-              <Link
-                href={productHref(f.slug)}
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 pr-5 backdrop-blur-md transition-[background-color,border-color,transform] duration-500 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/10"
-              >
-                <span className="relative size-16 shrink-0 overflow-hidden rounded-xl">
-                  <Image
-                    src={f.image}
-                    alt=""
-                    fill
-                    sizes="64px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-xs font-bold text-cyan-300">{f.no}</span>
-                  <span className="block font-display text-sm font-bold leading-snug">{f.name}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <a
-          href="#about"
-          className="hero-anim-up mx-auto mt-8 hidden w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-white md:flex"
-          style={delay(1.6)}
-        >
-          <ArrowDown aria-hidden="true" className="size-4" /> Scroll to discover
-        </a>
       </div>
     </section>
   );

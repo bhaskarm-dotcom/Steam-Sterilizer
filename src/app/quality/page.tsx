@@ -38,7 +38,7 @@ export default function QualityPage() {
               <span className="flex size-16 items-center justify-center rounded-2xl bg-indigo-700 text-white">
                 <b.icon aria-hidden="true" className="size-7" />
               </span>
-              <h2 id={`q-${i}`} className="mt-8 font-display text-3xl font-extrabold text-indigo-900">
+              <h2 id={`q-${i}`} className="mt-8 font-display text-3xl font-bold text-indigo-900">
                 {b.title}
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-steel-600">{b.text}</p>

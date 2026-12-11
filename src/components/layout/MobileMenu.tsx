@@ -209,7 +209,7 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                 <Link
                   href="/contact/"
                   onClick={onClose}
-                  className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-display font-bold text-white"
+                  className="inline-flex min-h-12 items-center rounded-btn bg-cyan-700 px-7 font-display font-bold text-white"
                 >
                   Contact Us
                 </Link>

@@ -34,13 +34,19 @@ export function Header() {
 
   // Header style depends on scroll position only — opening Products must not shift the bar (same as other items)
   const solid = scrolled;
+  // Header is always dark: a solid dark bar on the light homepage hero, and once scrolled on any page
+  const darkBar = pathname === "/" && !scrolled;
 
   return (
     <>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
-          solid ? "bg-white/90 shadow-[0_8px_30px_-12px_rgb(17_14_43/0.25)] backdrop-blur-xl" : "bg-transparent",
+          solid
+            ? "bg-indigo-950/95 shadow-[0_8px_30px_-12px_rgb(17_14_43/0.45)] backdrop-blur-xl"
+            : darkBar
+              ? "bg-indigo-950"
+              : "bg-transparent",
         )}
       >
         {/* Top contact strip — collapses when scrolled */}
@@ -79,15 +85,7 @@ export function Header() {
               fill
               fetchPriority="high"
               sizes="200px"
-              className={cn("object-contain object-left transition-opacity duration-500", solid ? "opacity-0" : "opacity-100")}
-            />
-            <Image
-              src="/images/brand/jb-brothers-logo.webp"
-              alt=""
-              fill
-              loading="eager"
-              sizes="200px"
-              className={cn("object-contain object-left transition-opacity duration-500", solid ? "opacity-100" : "opacity-0")}
+              className="object-contain object-left"
             />
           </Link>
 
@@ -102,11 +100,10 @@ export function Header() {
                     pathname={pathname}
                     open={productsOpen}
                     setOpen={setProductsOpen}
-                    solid={solid}
                   />
                 ) : (
                   <li key={item.label}>
-                    <NavLink href={item.href} active={isActivePath(pathname, item.href)} solid={solid}>
+                    <NavLink href={item.href} active={isActivePath(pathname, item.href)}>
                       {item.label}
                     </NavLink>
                   </li>
@@ -119,20 +116,15 @@ export function Header() {
             <Link
               href="/contact/"
               className={cn(
-                "hidden min-h-11 items-center whitespace-nowrap rounded-full px-5 font-display 2xl:px-6 text-sm font-bold transition-colors duration-300 sm:inline-flex",
-                solid
-                  ? "bg-indigo-700 text-white hover:bg-cyan-700"
-                  : "bg-white text-indigo-900 hover:bg-cyan-700 hover:text-white",
+                "hidden min-h-11 items-center whitespace-nowrap rounded-btn px-5 font-display 2xl:px-6 text-sm font-bold transition-colors duration-300 sm:inline-flex",
+                "bg-white text-indigo-900 hover:bg-cyan-700 hover:text-white",
               )}
             >
               Contact Us
             </Link>
             <button
               type="button"
-              className={cn(
-                "relative flex size-12 items-center justify-center rounded-full xl:hidden",
-                solid ? "text-indigo-900" : "text-white",
-              )}
+              className="relative flex size-12 items-center justify-center rounded-full text-white xl:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
@@ -152,12 +144,10 @@ export function Header() {
 function NavLink({
   href,
   active,
-  solid,
   children,
 }: {
   href: string;
   active: boolean;
-  solid: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -166,7 +156,7 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       className={cn(
         "group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.04em] transition-colors duration-300 2xl:px-3 2xl:tracking-[0.08em]",
-        solid ? "text-indigo-900 hover:text-cyan-700" : "text-white hover:text-cyan-300",
+        "text-white hover:text-cyan-300",
       )}
     >
       {children}
@@ -187,14 +177,12 @@ function ProductsMenu({
   pathname,
   open,
   setOpen,
-  solid,
 }: {
   label: string;
   active: boolean;
   pathname: string;
   open: boolean;
   setOpen: (v: boolean) => void;
-  solid: boolean;
 }) {
   const reduce = useReducedMotion();
   const panelId = useId();
@@ -241,7 +229,7 @@ function ProductsMenu({
         onClick={() => setOpen(!open)}
         className={cn(
           "group relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.04em] transition-colors duration-300 2xl:px-3 2xl:tracking-[0.08em]",
-          solid ? "text-indigo-900 hover:text-cyan-700" : "text-white hover:text-cyan-300",
+          "text-white hover:text-cyan-300",
         )}
       >
         {label}

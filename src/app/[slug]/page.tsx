@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="hero-anim-up eyebrow mt-8 text-cyan-300" style={{ "--d": "0.2s" } as React.CSSProperties}>
               {category.label}
             </p>
-            <h1 className="mt-5 font-display text-[clamp(2.1rem,5vw,4.25rem)] font-black leading-[1.04] tracking-tight">
+            <h1 className="mt-5 font-display text-[clamp(2.1rem,5vw,4.25rem)] font-bold leading-[1.04] tracking-tight">
               <SplitChars text={product.name} delay={0.25} />
             </h1>
             {(detail.overview ?? (product.summary ? [product.summary] : [])).map((p) => (
@@ -152,7 +152,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
               {detail.diagram && (
                 <section aria-labelledby="diagram-title">
-                  <Reveal as="h2" id="diagram-title" className="font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+                  <Reveal as="h2" id="diagram-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
                     {detail.diagram.title}
                   </Reveal>
                   <div className={detail.diagram.legend ? "mt-6 grid gap-8 md:grid-cols-[0.8fr_1fr]" : "mt-6"}>
@@ -185,7 +185,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
               {detail.video && (
                 <section aria-labelledby="video-title">
-                  <Reveal as="h2" id="video-title" className="font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+                  <Reveal as="h2" id="video-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
                     Company Video
                   </Reveal>
                   <Reveal variant="clip" className="mt-6 overflow-hidden rounded-3xl bg-indigo-950">
@@ -207,7 +207,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <aside aria-label="Enquire about this product" className="lg:sticky lg:top-28 lg:self-start">
               <Reveal variant="right" className="rounded-3xl bg-indigo-900 p-8 text-white">
                 <p className="eyebrow text-cyan-300">Enquiry</p>
-                <p className="mt-4 font-display text-2xl font-extrabold leading-tight">Interested in the {product.name}?</p>
+                <p className="mt-4 font-display text-2xl font-bold leading-tight">Interested in the {product.name}?</p>
                 <p className="mt-3 text-sm leading-relaxed text-white/70">
                   Talk to our team in Ahmedabad about capacity and configuration.
                 </p>

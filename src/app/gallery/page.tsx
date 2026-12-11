@@ -30,7 +30,7 @@ export default function GalleryPage() {
       />
       <section aria-labelledby="video-title" className="pt-20 lg:pt-28">
         <div className="container-x">
-          <Reveal as="h2" id="video-title" className="font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+          <Reveal as="h2" id="video-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             Company Video
           </Reveal>
           <Reveal variant="clip" className="mt-6 overflow-hidden rounded-[28px] bg-indigo-950">
@@ -48,7 +48,7 @@ export default function GalleryPage() {
       </section>
       <section aria-labelledby="photos-title" className="py-20 lg:py-28">
         <div className="container-x">
-          <Reveal as="h2" id="photos-title" className="mb-8 font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+          <Reveal as="h2" id="photos-title" className="mb-8 font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             Machinery Photographs
           </Reveal>
           <GalleryGrid images={images} />

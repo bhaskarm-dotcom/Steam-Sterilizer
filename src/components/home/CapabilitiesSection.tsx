@@ -65,7 +65,7 @@ export function CapabilitiesSection() {
             >
               <span
                 aria-hidden="true"
-                className="absolute -right-4 -top-6 font-display text-[7rem] font-black leading-none text-indigo-50 transition-colors duration-500 group-hover:text-cyan-100"
+                className="absolute -right-4 -top-6 font-display text-[7rem] font-bold leading-none text-indigo-50 transition-colors duration-500 group-hover:text-cyan-100"
               >
                 {i + 1}
               </span>

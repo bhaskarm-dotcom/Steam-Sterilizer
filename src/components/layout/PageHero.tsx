@@ -38,7 +38,7 @@ export function PageHero({ title, eyebrow, intro, crumbs, image }: PageHeroProps
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.75rem)] font-black leading-[1.02] tracking-tight">
+        <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.75rem)] font-bold leading-[1.02] tracking-tight">
           <SplitChars text={title} delay={0.25} />
         </h1>
         {intro && (

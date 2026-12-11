@@ -54,7 +54,7 @@ export default function ExportPage() {
           </div>
           <Reveal variant="right" className="bg-blueprint rounded-[28px] bg-indigo-900 p-8 text-white sm:p-10 lg:self-start">
             <Globe2 aria-hidden="true" className="size-10 text-cyan-300" />
-            <h2 className="mt-6 font-display text-2xl font-extrabold">Export focus</h2>
+            <h2 className="mt-6 font-display text-2xl font-bold">Export focus</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
               {exportContent.regions.map((r) => (
                 <li key={r} className="rounded-full border border-white/20 px-4 py-2 text-sm font-bold">
@@ -68,7 +68,7 @@ export default function ExportPage() {
 
       <section aria-labelledby="exported-title" className="pb-20 lg:pb-28">
         <div className="container-x">
-          <Reveal as="h2" id="exported-title" className="font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+          <Reveal as="h2" id="exported-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             Machinery supplied for export
           </Reveal>
           <Reveal as="ul" stagger={0.04} className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

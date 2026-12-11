@@ -32,7 +32,7 @@ export function ClientsSection() {
       <div className="container-x flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading id="clients-title" eyebrow="Our Clients" title="Trusted by food and textile manufacturers" />
         <Reveal className="flex items-end gap-5 lg:text-right">
-          <Counter value={listedClientCount} format={false} className="font-display text-6xl font-black leading-none text-indigo-700" />
+          <Counter value={listedClientCount} format={false} className="font-display text-6xl font-bold leading-none text-indigo-700" />
           <p className="max-w-[12rem] text-sm text-steel-600">valued clients listed on our client register</p>
         </Reveal>
       </div>

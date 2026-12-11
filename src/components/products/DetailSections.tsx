@@ -8,7 +8,7 @@ export function DetailSections({ sections }: { sections: DetailSection[] }) {
     <div className="space-y-14">
       {sections.map((s) => (
         <section key={s.title} aria-labelledby={slug(s.title)}>
-          <Reveal as="h2" id={slug(s.title)} className="font-display text-2xl font-extrabold text-indigo-900 sm:text-3xl">
+          <Reveal as="h2" id={slug(s.title)} className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             {s.title}
           </Reveal>
 
