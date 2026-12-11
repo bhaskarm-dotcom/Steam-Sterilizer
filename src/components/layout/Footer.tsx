@@ -4,7 +4,6 @@ import { footerNavPart1, footerNavPart2 } from "@/data/navigation";
 import { company } from "@/data/site-content";
 import { getMenuProducts, productHref } from "@/data/products";
 import { Reveal } from "@/components/animations/Reveal";
-import { FooterWordmark } from "./FooterWordmark";
 import { FooterLink } from "./FooterLink";
 
 const linkCls =
@@ -16,7 +15,7 @@ export function Footer() {
   return (
     <footer className="bg-blueprint relative overflow-hidden bg-indigo-950 text-white">
       <div className="container-x pt-20 pb-10">
-        <Reveal stagger={0.1} className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1.3fr]">
+        <Reveal stagger={0.1} className="grid gap-12 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-20">
           <div>
             <Image
               src="/images/brand/jb-brothers-logo-white.webp"
@@ -35,14 +34,14 @@ export function Footer() {
                   {company.address.lines.join(" ")} {company.address.region}
                 </address>
               </li>
-              <li className="flex gap-3">
-                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-cyan-300" />
+              <li className="flex items-center gap-3">
+                <Mail aria-hidden="true" className="size-4 shrink-0 text-cyan-300" />
                 <a className={linkCls} href={`mailto:${company.email}`}>
                   {company.email}
                 </a>
               </li>
-              <li className="flex gap-3">
-                <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-cyan-300" />
+              <li className="flex items-center gap-3">
+                <Phone aria-hidden="true" className="size-4 shrink-0 text-cyan-300" />
                 <span className="flex flex-wrap gap-x-2">
                   {company.mobiles.map((m, i) => (
                     <a key={m.href} className={linkCls} href={m.href}>
@@ -55,48 +54,48 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Company">
-            <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Company</h2>
-            <ul className="space-y-1.5 text-sm">
-              {footerNavPart1.map((l) => (
-                <li key={l.href}>
-                  <FooterLink className={linkCls} href={l.href}>
-                    {l.label}
-                  </FooterLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid gap-10 sm:grid-cols-3 lg:w-full lg:max-w-[720px] lg:grid-cols-[1.5fr_0.8fr_0.8fr] lg:justify-self-end">
+            <nav aria-label="Products">
+              <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Products</h2>
+              <ul className="text-sm">
+                {products.map((p) => (
+                  <li key={p.slug}>
+                    <FooterLink className={`${linkCls} py-0.5 leading-snug`} href={productHref(p.slug)}>
+                      {p.name}
+                    </FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label="More">
-            <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Quick Links</h2>
-            <ul className="space-y-1.5 text-sm">
-              {footerNavPart2.map((l) => (
-                <li key={l.label}>
-                  <FooterLink className={linkCls} href={l.href}>
-                    {l.label}
-                  </FooterLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label="Company">
+              <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Company</h2>
+              <ul className="space-y-1.5 text-sm">
+                {footerNavPart1.map((l) => (
+                  <li key={l.href}>
+                    <FooterLink className={linkCls} href={l.href}>
+                      {l.label}
+                    </FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label="Products">
-            <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Products</h2>
-            <ul className="text-sm">
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <FooterLink className={`${linkCls} py-0.5 leading-snug`} href={productHref(p.slug)}>
-                    {p.name}
-                  </FooterLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label="More">
+              <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Quick Links</h2>
+              <ul className="space-y-1.5 text-sm">
+                {footerNavPart2.map((l) => (
+                  <li key={l.label}>
+                    <FooterLink className={linkCls} href={l.href}>
+                      {l.label}
+                    </FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </Reveal>
       </div>
-
-      <FooterWordmark />
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-start justify-between gap-3 py-6 text-xs text-white/60 sm:flex-row sm:items-center">

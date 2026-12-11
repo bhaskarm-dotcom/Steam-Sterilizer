@@ -117,7 +117,7 @@ export function Header() {
               href="/contact/"
               className={cn(
                 "hidden min-h-11 items-center whitespace-nowrap rounded-btn px-5 font-display 2xl:px-6 text-sm font-bold transition-colors duration-300 sm:inline-flex",
-                "bg-white text-indigo-900 hover:bg-cyan-700 hover:text-white",
+                "bg-[var(--color-brand-cyan)] text-white hover:bg-white hover:text-indigo-900",
               )}
             >
               Contact Us

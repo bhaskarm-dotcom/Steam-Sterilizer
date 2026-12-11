@@ -57,7 +57,7 @@ export function CapabilitiesSection() {
           </Reveal>
         </div>
 
-        <Reveal as="ol" stagger={0.12} className="grid content-start gap-5 sm:grid-cols-2">
+        <Reveal as="ol" stagger={0.12} className="grid content-start gap-5 sm:grid-cols-2 lg:self-end">
           {capabilities.map((c, i) => (
             <li
               key={c.title}

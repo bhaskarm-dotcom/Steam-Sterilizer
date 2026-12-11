@@ -22,7 +22,6 @@ export function Hero() {
         const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
         // Copy drifts up and fades, photo and background move slower than the page
         gsap.to(".hero-copy", { yPercent: -18, autoAlpha: 0.15, ease: "none", scrollTrigger: scrub });
-        gsap.to(".hero-figure-inner", { yPercent: 12, ease: "none", scrollTrigger: { ...scrub } });
         gsap.to(".hero-bg-parallax", { yPercent: 20, ease: "none", scrollTrigger: { ...scrub } });
       });
     },
@@ -55,7 +54,7 @@ export function Hero() {
       />
       <div aria-hidden="true" className="bg-blueprint-light absolute inset-0 -z-10" />
 
-      <div className="container-x grid flex-1 items-center gap-12 pt-36 pb-10 lg:grid-cols-[1fr_1.2fr] lg:pt-40">
+      <div className="container-x grid flex-1 items-center gap-12 pt-36 pb-10 lg:grid-cols-[1fr_1fr] lg:pt-40">
         <div className="hero-copy max-w-2xl">
           <p className="hero-anim-up eyebrow mb-6 text-cyan-700" style={delay(0.2)}>
             Est. {company.established} · Ahmedabad, India

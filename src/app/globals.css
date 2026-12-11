@@ -171,8 +171,9 @@ html.js:not(.reduce-motion) [data-reveal-stagger] > * {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  /* Room for descenders (g, y, p) now that headings are mixed case */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 .hero-char {
   display: inline-block;
@@ -183,8 +184,8 @@ html.js:not(.reduce-motion) [data-reveal-stagger] > * {
 .split-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 .split-char,
 .split-word {

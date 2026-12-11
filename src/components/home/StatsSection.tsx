@@ -14,7 +14,7 @@ export function StatsSection() {
     <section aria-label="JB Brothers in numbers" className="relative isolate overflow-hidden bg-indigo-950 py-16 text-white lg:py-20">
       <div aria-hidden="true" className="bg-blueprint absolute inset-0 -z-10 opacity-60" />
       <div className="container-x">
-        <Reveal stagger={0.1} className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+        <Reveal stagger={0.1} className="grid grid-cols-2 gap-x-6 gap-y-10 text-center lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>
               <Counter

@@ -8,7 +8,6 @@ export interface NavItem {
 }
 
 export const headerNav: NavItem[] = [
-  { label: "Home", href: "/" },
   { label: "Products", href: "/#products", hasProductMenu: true },
   { label: "Management", href: "/management/" },
   { label: "Quality", href: "/quality/" },
@@ -27,13 +26,13 @@ export const footerNavPart1: NavItem[] = [
 ];
 
 export const footerNavPart2: NavItem[] = [
-  { label: "Feedback", href: "/feedback/" },
-  { label: "Contact Us", href: "/contact/" },
+  // Same order as the header menu first, then the remaining pages
   { label: "Management", href: "/management/" },
   { label: "Quality", href: "/quality/" },
   { label: "Mission", href: "/mission/" },
+  { label: "Feedback", href: "/feedback/" },
+  { label: "Contact Us", href: "/contact/" },
   // Not in the live footer — added so these live pages are linked from somewhere:
   { label: "MD's Desk", href: "/mds-desk/" },
   { label: "Gallery", href: "/gallery/" },
-  { label: "All Products", href: "/products/" },
 ];

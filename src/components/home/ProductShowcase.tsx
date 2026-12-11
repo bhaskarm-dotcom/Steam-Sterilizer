@@ -65,17 +65,18 @@ export function ProductShowcase() {
                 href={productHref(item.slug)}
                 className={cn(
                   "group relative block h-full overflow-hidden rounded-btn border border-steel-200 bg-white transition-[box-shadow,border-color] duration-500 hover:border-brand-cyan/50 hover:shadow-[0_30px_60px_-25px_rgb(57_49_133/0.4)]",
-                  i === 0 ? "min-h-[420px] lg:min-h-[560px]" : "min-h-[270px]",
+                  i === 0 ? "min-h-[420px] lg:min-h-[560px]" : "min-h-[320px]",
                 )}
               >
-                <div className="absolute inset-0 bottom-[72px]">
+                {/* #e9e9e9 is the flat backdrop baked into the product photos, so any edge blends in */}
+                <div className="absolute inset-0 bottom-[72px] bg-[#e9e9e9]">
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
                     quality={85}
                     sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
-                    className="object-contain p-5 mix-blend-multiply transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                    className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
                   />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 flex h-[72px] items-center justify-between gap-4 border-t border-steel-100 bg-white px-6">

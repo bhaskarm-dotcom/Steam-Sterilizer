@@ -124,14 +124,16 @@ export const industries = [
     title: "Fabrication",
     icon: "/images/industries/fabrication.webp",
     image: "/images/banners/Infrastructure.webp",
-    note: null,
+    /** Derived from the live product range (S.S. machinery) — wording pending client approval */
+    note: "Stainless steel fabrication of sterilizers, blenders, dryers and food processing machinery.",
   },
   {
     id: "chemical",
     title: "Chemical Vessel",
     icon: "/images/industries/chemical.webp",
     image: "/images/products/s-s_liquid_mixing.webp",
-    note: null,
+    /** Derived from the live product range (S.S. liquid mixing, centrifugal pump) — wording pending client approval */
+    note: "Stainless steel liquid mixing equipment and centrifugal pumps.",
   },
 ] as const;
 

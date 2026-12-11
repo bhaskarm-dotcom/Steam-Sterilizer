@@ -11,7 +11,6 @@ import { MdsDesk } from "@/components/home/MdsDesk";
 import { ClientsSection } from "@/components/home/ClientsSection";
 import { GallerySection } from "@/components/home/GallerySection";
 import { RndExportSection } from "@/components/home/RndExportSection";
-import { ContactSection } from "@/components/home/ContactSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { homeJsonLd } from "@/lib/structured-data";
 
@@ -39,7 +38,6 @@ export default function HomePage() {
       <GallerySection />
       <RndExportSection />
       <FaqSection />
-      <ContactSection />
     </>
   );
 }

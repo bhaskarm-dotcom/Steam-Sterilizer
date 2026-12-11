@@ -16,7 +16,7 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-24 lg:py-36">
+    <section id="faq" aria-labelledby="faq-title" className="bg-steel-50 py-24 lg:py-36">
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <SectionHeading
           id="faq-title"
