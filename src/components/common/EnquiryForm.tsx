@@ -74,7 +74,7 @@ export function EnquiryForm({ defaultProduct = "", variant = "enquiry" }: Enquir
       "aria-invalid": err ? true : undefined,
       "aria-describedby": err ? `${id}-error` : undefined,
       className: cn(
-        "peer w-full rounded-2xl border bg-white px-5 py-4 text-base text-indigo-950 outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-steel-400",
+        "peer w-full rounded-btn border bg-white px-5 py-4 text-base text-indigo-950 outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-steel-400",
         "focus:border-brand-cyan focus:shadow-[0_0_0_4px_rgb(0_154_211/0.15)]",
         err ? "border-red-600" : "border-steel-200",
       ),
@@ -88,7 +88,7 @@ export function EnquiryForm({ defaultProduct = "", variant = "enquiry" }: Enquir
           key="sent"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl bg-white p-10 text-center"
+          className="rounded-btn bg-white p-10 text-center"
           role="status"
         >
           <CheckCircle2 aria-hidden="true" className="mx-auto size-14 text-brand-cyan" />
@@ -119,7 +119,7 @@ export function EnquiryForm({ defaultProduct = "", variant = "enquiry" }: Enquir
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, y: -10 }}
-          className="grid gap-5 rounded-3xl bg-white p-6 shadow-[0_40px_80px_-40px_rgb(17_14_43/0.4)] sm:grid-cols-2 sm:p-10"
+          className="grid gap-5 rounded-btn bg-white p-6 shadow-[0_40px_80px_-40px_rgb(17_14_43/0.4)] sm:grid-cols-2 sm:p-10"
           aria-describedby={`${uid}-note`}
         >
           <Field label="Your name" required {...field("name")} err={errorFor("name")} autoComplete="name" />

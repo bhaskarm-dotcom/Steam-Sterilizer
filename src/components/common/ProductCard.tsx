@@ -22,7 +22,7 @@ export function ProductCard({ product, index, className, reveal }: ProductCardPr
       aria-labelledby={headingId}
       data-reveal={reveal ? "" : undefined}
       className={cn(
-        "product-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-steel-200 bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out-expo)]",
+        "product-card group relative flex h-full flex-col overflow-hidden rounded-btn border border-steel-200 bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out-expo)]",
         "hover:-translate-y-2 hover:border-brand-cyan/50 hover:shadow-[0_30px_60px_-25px_rgb(57_49_133/0.45)] focus-within:border-brand-cyan/50",
         className,
       )}
@@ -40,7 +40,7 @@ export function ProductCard({ product, index, className, reveal }: ProductCardPr
         ) : (
           <div className="bg-blueprint-light flex h-full flex-col items-center justify-center gap-3 bg-indigo-50">
             <Image src="/images/brand/jb-icon.webp" alt="" width={72} height={72} className="opacity-50" />
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700/70">Photo coming soon</span>
+            <span className="text-xs font-bold tracking-wide text-indigo-700/70">Photo coming soon</span>
           </div>
         )}
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-display text-[0.7rem] font-bold text-indigo-700 backdrop-blur">
@@ -54,7 +54,7 @@ export function ProductCard({ product, index, className, reveal }: ProductCardPr
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-cyan-700">{categoryLabel(product.category)}</p>
+        <p className="text-[0.7rem] font-bold tracking-wide text-cyan-700">{categoryLabel(product.category)}</p>
         <h3 id={headingId} className="mt-2 font-display text-lg font-bold leading-snug text-indigo-900">
           {product.name}
         </h3>

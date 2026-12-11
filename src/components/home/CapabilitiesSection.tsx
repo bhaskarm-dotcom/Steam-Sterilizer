@@ -44,7 +44,7 @@ export function CapabilitiesSection() {
             title="Engineered in-house, checked at every level"
             intro={<p>{quality.objective}</p>}
           />
-          <Reveal variant="clip" delay={0.1} className="mt-10 overflow-hidden rounded-[28px]">
+          <Reveal variant="clip" delay={0.1} className="mt-10 overflow-hidden rounded-btn">
             <Parallax className="aspect-[16/10]" amount={18}>
               <Image
                 src="/images/products/continuous-steam-sterilizer-4.webp"
@@ -61,7 +61,7 @@ export function CapabilitiesSection() {
           {capabilities.map((c, i) => (
             <li
               key={c.title}
-              className="group relative overflow-hidden rounded-3xl border border-steel-200 bg-white p-8 transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-[0_24px_50px_-28px_rgb(57_49_133/0.5)] sm:odd:translate-y-10 sm:odd:hover:translate-y-9"
+              className="group relative overflow-hidden rounded-btn border border-steel-200 bg-white p-8 transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-[0_24px_50px_-28px_rgb(57_49_133/0.5)] sm:odd:translate-y-10 sm:odd:hover:translate-y-9"
             >
               <span
                 aria-hidden="true"
@@ -69,7 +69,7 @@ export function CapabilitiesSection() {
               >
                 {i + 1}
               </span>
-              <span className="relative flex size-14 items-center justify-center rounded-2xl bg-indigo-700 text-white transition-[background-color,transform] duration-500 group-hover:rotate-[-6deg] group-hover:bg-brand-cyan">
+              <span className="relative flex size-14 items-center justify-center rounded-btn bg-indigo-700 text-white transition-[background-color,transform] duration-500 group-hover:rotate-[-6deg] group-hover:bg-brand-cyan">
                 <c.icon aria-hidden="true" className="size-6" />
               </span>
               <h3 className="relative mt-8 font-display text-xl font-bold text-indigo-900">{c.title}</h3>

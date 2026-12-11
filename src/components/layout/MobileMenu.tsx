@@ -153,7 +153,7 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
                                 </Link>
                                 {groups.map((g) => (
                                   <div key={g.id}>
-                                    <p className="mb-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-cyan-300">
+                                    <p className="mb-2 text-[0.7rem] font-bold tracking-wide text-cyan-300">
                                       {g.label}
                                     </p>
                                     <ul>

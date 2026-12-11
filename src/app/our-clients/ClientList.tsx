@@ -32,7 +32,7 @@ export function ClientList() {
       </div>
       <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((c) => (
-          <li key={c.no} className="flex items-start gap-4 rounded-2xl border border-steel-200 bg-white p-5">
+          <li key={c.no} className="flex items-start gap-4 rounded-btn border border-steel-200 bg-white p-5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo-50 font-display text-xs font-bold text-indigo-700">
               {c.no}
             </span>

@@ -20,7 +20,7 @@ export function GallerySection() {
         <SectionHeading id="gallery-title" eyebrow="The Gallery" title="Inside our machinery" />
 
         {/* Company video from the live homepage gallery */}
-        <Reveal variant="clip" className="relative mt-14 overflow-hidden rounded-[28px] bg-indigo-950">
+        <Reveal variant="clip" className="relative mt-14 overflow-hidden rounded-btn bg-indigo-950">
           <div className="relative aspect-video">
             <video
               ref={videoRef}

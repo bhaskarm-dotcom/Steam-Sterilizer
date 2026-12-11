@@ -155,7 +155,7 @@ function NavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.04em] transition-colors duration-300 2xl:px-3 2xl:tracking-[0.08em]",
+        "group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold tracking-wide transition-colors duration-300 2xl:px-3 2xl:tracking-wide",
         "text-white hover:text-cyan-300",
       )}
     >
@@ -228,7 +228,7 @@ function ProductsMenu({
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
         className={cn(
-          "group relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.04em] transition-colors duration-300 2xl:px-3 2xl:tracking-[0.08em]",
+          "group relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-display text-[0.8rem] font-bold tracking-wide transition-colors duration-300 2xl:px-3 2xl:tracking-wide",
           "text-white hover:text-cyan-300",
         )}
       >
@@ -266,7 +266,7 @@ function ProductsMenu({
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.08 + gi * 0.05, duration: 0.4 }}
                   >
-                    <p className="mb-4 font-display text-[0.7rem] font-bold uppercase tracking-[0.18em] text-cyan-700">
+                    <p className="mb-4 font-display text-[0.7rem] font-bold tracking-wide text-cyan-700">
                       {g.label}
                     </p>
                     <ul className="space-y-1">
@@ -313,7 +313,7 @@ function ProductsMenu({
                   </Link>
                 </div>
               </div>
-              <div className="relative overflow-hidden rounded-2xl border border-steel-200 bg-white">
+              <div className="relative overflow-hidden rounded-btn border border-steel-200 bg-white">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={preview.slug}

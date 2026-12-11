@@ -39,7 +39,7 @@ export default function AboutPage() {
             paragraphs={[about.intro, ...about.paragraphs.slice(0, 2), ...about.moreParagraphs, about.paragraphs[2]]}
           />
           <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <Reveal variant="clip" className="overflow-hidden rounded-[28px]">
+            <Reveal variant="clip" className="overflow-hidden rounded-btn">
               <Parallax className="aspect-[4/5]" amount={14}>
                 <Image
                   src="/images/products/batch-steam-sterilizer-chamber.webp"
@@ -62,7 +62,7 @@ export default function AboutPage() {
           <Reveal as="h2" id="profile-title" className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-bold">
             JB Brothers at a glance
           </Reveal>
-          <Reveal stagger={0.1} className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-3">
+          <Reveal stagger={0.1} className="mt-12 grid gap-px overflow-hidden rounded-btn bg-white/10 sm:grid-cols-3">
             {[
               { value: company.established, format: false, label: "Establishment of Company" },
               { value: company.landAreaSqFt, format: true, label: "Sq.ft. Total Land Area" },
@@ -75,12 +75,12 @@ export default function AboutPage() {
             ))}
           </Reveal>
           <Reveal as="dl" stagger={0.08} className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border border-white/15 p-7">
-              <dt className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Name of Founder</dt>
+            <div className="rounded-btn border border-white/15 p-7">
+              <dt className="text-xs font-bold tracking-wide text-cyan-300">Name of Founder</dt>
               <dd className="mt-2 font-display text-xl font-bold">{company.founder}</dd>
             </div>
-            <div className="rounded-3xl border border-white/15 p-7">
-              <dt className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Partners of Company</dt>
+            <div className="rounded-btn border border-white/15 p-7">
+              <dt className="text-xs font-bold tracking-wide text-cyan-300">Partners of Company</dt>
               {company.partners.map((p) => (
                 <dd key={p.name} className="mt-2 font-display text-xl font-bold">
                   {p.name} <span className="font-sans text-base font-normal text-white/70">{p.qualification}</span>
@@ -106,8 +106,8 @@ export default function AboutPage() {
             {about.achievements.map((a, i) => {
               const Icon = icons[i % icons.length];
               return (
-                <li key={a} className="group rounded-3xl border border-steel-200 bg-white p-8 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-brand-cyan/40">
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-indigo-700 text-white transition-colors duration-500 group-hover:bg-cyan-700">
+                <li key={a} className="group rounded-btn border border-steel-200 bg-white p-8 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-brand-cyan/40">
+                  <span className="flex size-14 items-center justify-center rounded-btn bg-indigo-700 text-white transition-colors duration-500 group-hover:bg-cyan-700">
                     <Icon aria-hidden="true" className="size-6" />
                   </span>
                   <p className="mt-6 leading-relaxed text-indigo-900">{a}</p>

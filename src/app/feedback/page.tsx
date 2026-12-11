@@ -28,7 +28,7 @@ export default function FeedbackPage() {
             <Reveal className="mt-10 flex gap-4 text-white/80">
               <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-cyan-300" />
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Address</p>
+                <p className="text-xs font-bold tracking-wide text-cyan-300">Address</p>
                 <address className="mt-1.5 not-italic leading-relaxed">
                   {company.address.lines.join(" ")} {company.address.region}
                 </address>

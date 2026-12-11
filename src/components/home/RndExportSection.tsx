@@ -12,9 +12,9 @@ export function RndExportSection() {
           as="article"
           variant="left"
           aria-labelledby="rnd-title"
-          className="group relative flex flex-col overflow-hidden rounded-[28px] border border-steel-200 bg-white p-8 sm:p-12"
+          className="group relative flex flex-col overflow-hidden rounded-btn border border-steel-200 bg-white p-8 sm:p-12"
         >
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700 transition-colors duration-500 group-hover:bg-indigo-700 group-hover:text-white">
+          <span className="flex size-16 items-center justify-center rounded-btn bg-indigo-50 text-indigo-700 transition-colors duration-500 group-hover:bg-indigo-700 group-hover:text-white">
             <FlaskConical aria-hidden="true" className="size-7" />
           </span>
           <p className="eyebrow mt-10 text-cyan-700">R &amp; D</p>
@@ -33,7 +33,7 @@ export function RndExportSection() {
           as="article"
           variant="right"
           aria-labelledby="export-title"
-          className="relative isolate flex flex-col overflow-hidden rounded-[28px] bg-indigo-900 p-8 text-white sm:p-12"
+          className="relative isolate flex flex-col overflow-hidden rounded-btn bg-indigo-900 p-8 text-white sm:p-12"
         >
           <Image
             src="/images/banners/export.webp"
@@ -43,7 +43,7 @@ export function RndExportSection() {
             className="-z-10 object-cover opacity-20"
           />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-indigo-900 via-indigo-900/90 to-indigo-950/80" />
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-white/10 text-cyan-300">
+          <span className="flex size-16 items-center justify-center rounded-btn bg-white/10 text-cyan-300">
             <Globe2 aria-hidden="true" className="size-7" />
           </span>
           <p className="eyebrow mt-10 text-cyan-300">Export</p>

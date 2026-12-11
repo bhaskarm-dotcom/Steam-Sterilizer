@@ -15,7 +15,7 @@ export function DetailSections({ sections }: { sections: DetailSection[] }) {
           {s.kind === "list" && (
             <Reveal as="ul" stagger={0.04} className="mt-6 grid gap-3 sm:grid-cols-2">
               {s.items.map((item) => (
-                <li key={item} className="flex gap-3 rounded-2xl border border-steel-200 bg-white p-4 text-[0.95rem] leading-relaxed text-steel-600">
+                <li key={item} className="flex gap-3 rounded-btn border border-steel-200 bg-white p-4 text-[0.95rem] leading-relaxed text-steel-600">
                   <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-cyan-700" />
                   {item}
                 </li>
@@ -24,7 +24,7 @@ export function DetailSections({ sections }: { sections: DetailSection[] }) {
           )}
 
           {s.kind === "specs" && (
-            <Reveal className="mt-6 overflow-hidden rounded-3xl border border-steel-200 bg-white">
+            <Reveal className="mt-6 overflow-hidden rounded-btn border border-steel-200 bg-white">
               {s.intro && <p className="border-b border-steel-200 bg-steel-50 px-6 py-4 text-steel-600">{s.intro}</p>}
               <table className="w-full text-left text-[0.95rem]">
                 <caption className="sr-only">{s.title}</caption>
@@ -43,7 +43,7 @@ export function DetailSections({ sections }: { sections: DetailSection[] }) {
           )}
 
           {s.kind === "text" && (
-            <Reveal className="mt-6 space-y-4 rounded-3xl border border-cyan-500/30 bg-cyan-100/40 p-6 leading-relaxed text-indigo-900">
+            <Reveal className="mt-6 space-y-4 rounded-btn border border-cyan-500/30 bg-cyan-100/40 p-6 leading-relaxed text-indigo-900">
               {s.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}

@@ -134,9 +134,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {detail.gallery.length ? (
               <ProductGallery images={detail.gallery} name={product.name} />
             ) : (
-              <div className="bg-blueprint-light flex aspect-square flex-col items-center justify-center gap-4 rounded-[28px] bg-white">
+              <div className="bg-blueprint-light flex aspect-square flex-col items-center justify-center gap-4 rounded-btn bg-white">
                 <Image src="/images/brand/jb-icon.webp" alt="" width={110} height={110} className="opacity-40" />
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-indigo-700/70">Photo coming soon</p>
+                <p className="text-sm font-bold tracking-wide text-indigo-700/70">Photo coming soon</p>
               </div>
             )}
           </div>
@@ -156,7 +156,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     {detail.diagram.title}
                   </Reveal>
                   <div className={detail.diagram.legend ? "mt-6 grid gap-8 md:grid-cols-[0.8fr_1fr]" : "mt-6"}>
-                    <Reveal variant="clip" className="overflow-hidden rounded-3xl border border-steel-200 bg-white p-4">
+                    <Reveal variant="clip" className="overflow-hidden rounded-btn border border-steel-200 bg-white p-4">
                       <Image
                         src={detail.diagram.image.src}
                         alt={detail.diagram.image.alt}
@@ -170,7 +170,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     {detail.diagram.legend && (
                       <Reveal as="ol" stagger={0.03} className="grid content-start gap-2 sm:grid-cols-2 md:grid-cols-1">
                         {detail.diagram.legend.map((item, i) => (
-                          <li key={`${item}-${i}`} className="flex items-center gap-3 rounded-xl bg-steel-50 px-4 py-2.5 text-sm text-indigo-900">
+                          <li key={`${item}-${i}`} className="flex items-center gap-3 rounded-btn bg-steel-50 px-4 py-2.5 text-sm text-indigo-900">
                             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-indigo-700 font-display text-xs font-bold text-white">
                               {i + 1}
                             </span>
@@ -188,7 +188,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <Reveal as="h2" id="video-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
                     Company Video
                   </Reveal>
-                  <Reveal variant="clip" className="mt-6 overflow-hidden rounded-3xl bg-indigo-950">
+                  <Reveal variant="clip" className="mt-6 overflow-hidden rounded-btn bg-indigo-950">
                     <video
                       className="aspect-video w-full"
                       src="/media/jb-brothers.mp4"
@@ -205,7 +205,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* Sticky enquiry card */}
             <aside aria-label="Enquire about this product" className="lg:sticky lg:top-28 lg:self-start">
-              <Reveal variant="right" className="rounded-3xl bg-indigo-900 p-8 text-white">
+              <Reveal variant="right" className="rounded-btn bg-indigo-900 p-8 text-white">
                 <p className="eyebrow text-cyan-300">Enquiry</p>
                 <p className="mt-4 font-display text-2xl font-bold leading-tight">Interested in the {product.name}?</p>
                 <p className="mt-3 text-sm leading-relaxed text-white/70">

@@ -11,7 +11,7 @@ function LogoRow({ hidden }: { hidden?: boolean }) {
       {clientLogos.map((c) => (
         <li
           key={c.name}
-          className="flex h-28 w-48 shrink-0 items-center justify-center rounded-2xl border border-steel-200 bg-white p-5 grayscale transition-[filter,border-color] duration-500 hover:border-brand-cyan/40 hover:grayscale-0"
+          className="flex h-28 w-48 shrink-0 items-center justify-center rounded-btn border border-steel-200 bg-white p-5 grayscale transition-[filter,border-color] duration-500 hover:border-brand-cyan/40 hover:grayscale-0"
         >
           <Image
             src={c.src}

@@ -33,7 +33,7 @@ export default function GalleryPage() {
           <Reveal as="h2" id="video-title" className="font-display text-2xl font-bold text-indigo-900 sm:text-3xl">
             Company Video
           </Reveal>
-          <Reveal variant="clip" className="mt-6 overflow-hidden rounded-[28px] bg-indigo-950">
+          <Reveal variant="clip" className="mt-6 overflow-hidden rounded-btn bg-indigo-950">
             <video
               className="aspect-video w-full"
               src="/media/jb-brothers.mp4"

@@ -130,7 +130,7 @@ export function Lightbox({
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="relative flex size-full flex-col items-center justify-center"
               >
-                <div className="pointer-events-auto relative w-full flex-1 overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/50">
+                <div className="pointer-events-auto relative w-full flex-1 overflow-hidden rounded-btn bg-white shadow-2xl shadow-black/50">
                   <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 900px, 100vw" quality={90} className="object-contain p-4" />
                 </div>
                 <figcaption className="pointer-events-auto mt-4 text-center text-sm text-white/80">

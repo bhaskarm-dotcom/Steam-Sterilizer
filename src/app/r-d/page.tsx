@@ -21,7 +21,7 @@ export default function RndPage() {
       <section aria-labelledby="rnd-title" className="py-20 lg:py-28">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <TextBlock id="rnd-title" eyebrow="R & D" title="Constant Research and Development" lead paragraphs={[rnd]} />
-          <Reveal variant="clip" className="overflow-hidden rounded-[28px]">
+          <Reveal variant="clip" className="overflow-hidden rounded-btn">
             <Parallax className="aspect-[4/3]" amount={14}>
               <Image
                 src="/images/products/semi-continuous-control-panel.webp"

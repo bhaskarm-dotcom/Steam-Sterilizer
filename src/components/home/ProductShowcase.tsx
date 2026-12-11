@@ -64,7 +64,7 @@ export function ProductShowcase() {
               <Link
                 href={productHref(item.slug)}
                 className={cn(
-                  "group relative block h-full overflow-hidden rounded-[28px] border border-steel-200 bg-white transition-[box-shadow,border-color] duration-500 hover:border-brand-cyan/50 hover:shadow-[0_30px_60px_-25px_rgb(57_49_133/0.4)]",
+                  "group relative block h-full overflow-hidden rounded-btn border border-steel-200 bg-white transition-[box-shadow,border-color] duration-500 hover:border-brand-cyan/50 hover:shadow-[0_30px_60px_-25px_rgb(57_49_133/0.4)]",
                   i === 0 ? "min-h-[420px] lg:min-h-[560px]" : "min-h-[270px]",
                 )}
               >

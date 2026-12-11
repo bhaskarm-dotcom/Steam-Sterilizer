@@ -52,7 +52,7 @@ export default function ExportPage() {
               </a>
             </Reveal>
           </div>
-          <Reveal variant="right" className="bg-blueprint rounded-[28px] bg-indigo-900 p-8 text-white sm:p-10 lg:self-start">
+          <Reveal variant="right" className="bg-blueprint rounded-btn bg-indigo-900 p-8 text-white sm:p-10 lg:self-start">
             <Globe2 aria-hidden="true" className="size-10 text-cyan-300" />
             <h2 className="mt-6 font-display text-2xl font-bold">Export focus</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
@@ -76,7 +76,7 @@ export default function ExportPage() {
               <li key={p.slug}>
                 <Link
                   href={productHref(p.slug)}
-                  className="flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-steel-200 bg-white px-5 font-bold text-indigo-900 transition-[border-color,color] hover:border-brand-cyan/50 hover:text-cyan-700"
+                  className="flex min-h-14 items-center justify-between gap-4 rounded-btn border border-steel-200 bg-white px-5 font-bold text-indigo-900 transition-[border-color,color] hover:border-brand-cyan/50 hover:text-cyan-700"
                 >
                   {p.name}
                   <span aria-hidden="true">→</span>

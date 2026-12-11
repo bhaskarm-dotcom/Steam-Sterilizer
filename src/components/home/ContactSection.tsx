@@ -29,7 +29,7 @@ export function ContactSection() {
             <li className="flex gap-5">
               <IconBox><MapPin aria-hidden="true" className="size-5" /></IconBox>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Our Location</p>
+                <p className="text-xs font-bold tracking-wide text-cyan-300">Our Location</p>
                 <address className="mt-1.5 not-italic leading-relaxed text-white/85">
                   {company.address.lines.map((l) => (
                     <span key={l} className="block">{l}</span>
@@ -49,14 +49,14 @@ export function ContactSection() {
             <li className="flex gap-5">
               <IconBox><Phone aria-hidden="true" className="size-5" /></IconBox>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Phone</p>
+                <p className="text-xs font-bold tracking-wide text-cyan-300">Phone</p>
                 <a href={company.phone.href} className={`mt-1.5 block ${linkCls}`}>{company.phone.display}</a>
               </div>
             </li>
             <li className="flex gap-5">
               <IconBox><Smartphone aria-hidden="true" className="size-5" /></IconBox>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Mobile</p>
+                <p className="text-xs font-bold tracking-wide text-cyan-300">Mobile</p>
                 {company.mobiles.map((m) => (
                   <a key={m.href} href={m.href} className={`mt-1.5 block ${linkCls}`}>{m.display}</a>
                 ))}
@@ -65,7 +65,7 @@ export function ContactSection() {
             <li className="flex gap-5">
               <IconBox><Mail aria-hidden="true" className="size-5" /></IconBox>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Email</p>
+                <p className="text-xs font-bold tracking-wide text-cyan-300">Email</p>
                 <a href={`mailto:${company.email}`} className={`mt-1.5 block ${linkCls}`}>{company.email}</a>
                 <a href={`mailto:${company.emailAlt}`} className={`mt-1 block ${linkCls}`}>{company.emailAlt}</a>
               </div>
@@ -73,7 +73,7 @@ export function ContactSection() {
             <li className="flex gap-5">
               <IconBox><Printer aria-hidden="true" className="size-5" /></IconBox>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Fax</p>
+                <p className="text-xs font-bold tracking-wide text-cyan-300">Fax</p>
                 <p className="mt-1.5 text-white/85">{company.fax}</p>
               </div>
             </li>
@@ -90,7 +90,7 @@ export function ContactSection() {
 
 function IconBox({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-cyan-300">
+    <span className="flex size-12 shrink-0 items-center justify-center rounded-btn border border-white/15 bg-white/5 text-cyan-300">
       {children}
     </span>
   );

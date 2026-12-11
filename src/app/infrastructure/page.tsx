@@ -28,7 +28,7 @@ export default function InfrastructurePage() {
               { value: company.landAreaSqFt, label: "Sq.ft. Total Land Area" },
               { value: company.constructedAreaSqFt, label: "Sq.ft. Constructed Area" },
             ].map((s) => (
-              <div key={s.label} className="rounded-[28px] border border-steel-200 bg-white p-10">
+              <div key={s.label} className="rounded-btn border border-steel-200 bg-white p-10">
                 <Counter value={s.value} className="font-display text-5xl font-bold text-indigo-700" />
                 <p className="mt-3 text-steel-600">{s.label}</p>
               </div>

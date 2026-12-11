@@ -17,9 +17,9 @@ export function GalleryGrid({ images }: { images: LightboxImage[] }) {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const tiles = gsap.utils.toArray<HTMLElement>(".g-tile", ref.current);
-        gsap.set(tiles, { clipPath: "inset(100% 0% 0% 0% round 24px)", opacity: 1 });
+        gsap.set(tiles, { clipPath: "inset(100% 0% 0% 0% round 10px)", opacity: 1 });
         return observeBatch(tiles, (batch) =>
-          gsap.to(batch, { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 1.1, ease: "expo.out", stagger: 0.06 }),
+          gsap.to(batch, { clipPath: "inset(0% 0% 0% 0% round 10px)", duration: 1.1, ease: "expo.out", stagger: 0.06 }),
         );
       });
     },
@@ -30,7 +30,7 @@ export function GalleryGrid({ images }: { images: LightboxImage[] }) {
     <>
       <ul ref={ref} className="columns-2 gap-4 sm:columns-3 lg:columns-4">
         {images.map((img, i) => (
-          <li key={img.src} className="g-tile mb-4 break-inside-avoid overflow-hidden rounded-3xl" data-reveal="">
+          <li key={img.src} className="g-tile mb-4 break-inside-avoid overflow-hidden rounded-btn" data-reveal="">
             <button type="button" onClick={() => setIndex(i)} className="group relative block w-full overflow-hidden bg-white">
               <Image
                 src={img.src}

@@ -28,7 +28,7 @@ export default function ClientsPage() {
           </Reveal>
           <Reveal as="ul" stagger={0.04} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {clientLogos.map((c) => (
-              <li key={c.name} className="flex h-28 items-center justify-center rounded-2xl border border-steel-200 bg-white p-5 grayscale transition-[filter] duration-500 hover:grayscale-0">
+              <li key={c.name} className="flex h-28 items-center justify-center rounded-btn border border-steel-200 bg-white p-5 grayscale transition-[filter] duration-500 hover:grayscale-0">
                 <Image src={c.src} alt={c.name} width={160} height={80} className="h-auto max-h-16 w-auto max-w-full object-contain" />
               </li>
             ))}

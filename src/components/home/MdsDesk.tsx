@@ -80,7 +80,7 @@ export function MdsDesk() {
           <Reveal as="p" variant="fade" className="eyebrow text-cyan-300">
             Message from the Managing Director
           </Reveal>
-          <h2 id="md-title" className="mt-4 font-display text-sm font-bold uppercase tracking-[0.3em] text-white/60">
+          <h2 id="md-title" className="mt-4 font-display text-sm font-bold tracking-wide text-white/60">
             MD&apos;s Desk
           </h2>
           <blockquote className="mt-8">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { StatsSection } from "@/components/home/StatsSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ProductsSection } from "@/components/home/ProductsSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
@@ -27,9 +28,10 @@ export default function HomePage() {
       />
       <Hero />
       <ProductShowcase />
-      <AboutSection />
-      <ProductsSection />
       <IndustriesSection />
+      <ProductsSection />
+      <AboutSection />
+      <StatsSection />
       <CapabilitiesSection />
       <WhyChooseUs />
       <MdsDesk />

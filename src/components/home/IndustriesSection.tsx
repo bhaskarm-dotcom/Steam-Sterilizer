@@ -90,7 +90,7 @@ export function IndustriesSection() {
             })}
           </Reveal>
 
-          <Reveal variant="clip" className="relative hidden overflow-hidden rounded-[28px] lg:block">
+          <Reveal variant="clip" className="relative hidden overflow-hidden rounded-btn lg:block">
             <div className="relative aspect-[4/5]">
               <AnimatePresence initial={false} mode="sync">
                 <motion.div
@@ -107,7 +107,7 @@ export function IndustriesSection() {
                 </motion.div>
               </AnimatePresence>
               <div className="absolute inset-x-0 bottom-0 z-10 p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+                <p className="text-xs font-bold tracking-wide text-cyan-300">
                   {String(active + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
                 </p>
                 <p className="mt-2 font-display text-3xl font-bold">{current.title}</p>

@@ -11,7 +11,8 @@ const linkCls =
   "inline-flex min-h-8 items-center text-white/70 transition-colors duration-300 hover:text-white focus-visible:text-white";
 
 export function Footer() {
-  const products = getMenuProducts();
+  // Footer shows the flagship machines only; the full list lives on /products/
+  const products = getMenuProducts().slice(0, 8);
   return (
     <footer className="bg-blueprint relative overflow-hidden bg-indigo-950 text-white">
       <div className="container-x pt-20 pb-10">
@@ -55,7 +56,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Company">
-            <h2 className="mb-5 font-display text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Company</h2>
+            <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Company</h2>
             <ul className="space-y-1.5 text-sm">
               {footerNavPart1.map((l) => (
                 <li key={l.href}>
@@ -68,7 +69,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="More">
-            <h2 className="mb-5 font-display text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Quick Links</h2>
+            <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Quick Links</h2>
             <ul className="space-y-1.5 text-sm">
               {footerNavPart2.map((l) => (
                 <li key={l.label}>
@@ -81,10 +82,10 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Products">
-            <h2 className="mb-5 font-display text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Products</h2>
-            <ul className="columns-2 gap-6 text-sm">
+            <h2 className="mb-5 font-display text-sm font-bold tracking-wide text-cyan-300">Products</h2>
+            <ul className="text-sm">
               {products.map((p) => (
-                <li key={p.slug} className="break-inside-avoid">
+                <li key={p.slug}>
                   <FooterLink className={`${linkCls} py-0.5 leading-snug`} href={productHref(p.slug)}>
                     {p.name}
                   </FooterLink>

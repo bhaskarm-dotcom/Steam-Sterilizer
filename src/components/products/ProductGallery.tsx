@@ -19,7 +19,7 @@ export function ProductGallery({ images, name }: { images: LightboxImage[]; name
       <button
         type="button"
         onClick={() => setLightbox(active)}
-        className="group relative block aspect-square w-full overflow-hidden rounded-[28px] bg-white shadow-2xl shadow-black/30"
+        className="group relative block aspect-square w-full overflow-hidden rounded-btn bg-white shadow-2xl shadow-black/30"
       >
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
@@ -57,7 +57,7 @@ export function ProductGallery({ images, name }: { images: LightboxImage[]; name
                 aria-pressed={i === active}
                 aria-label={`Show photo ${i + 1}: ${img.alt}`}
                 className={cn(
-                  "relative block aspect-square w-full overflow-hidden rounded-2xl border-2 bg-white transition-[border-color,transform] duration-300 hover:-translate-y-0.5",
+                  "relative block aspect-square w-full overflow-hidden rounded-btn border-2 bg-white transition-[border-color,transform] duration-300 hover:-translate-y-0.5",
                   i === active ? "border-brand-cyan" : "border-transparent opacity-80 hover:opacity-100",
                 )}
               >

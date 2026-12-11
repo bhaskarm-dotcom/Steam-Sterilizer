@@ -2,12 +2,11 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { AppLink as Link } from "@/components/common/AppLink";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { Button } from "@/components/common/Button";
+import { HeroVisual } from "@/components/home/HeroVisual";
 import { SplitChars } from "@/components/animations/SplitChars";
 import { company } from "@/data/site-content";
-import { productHref } from "@/data/products";
 
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
@@ -56,14 +55,14 @@ export function Hero() {
       />
       <div aria-hidden="true" className="bg-blueprint-light absolute inset-0 -z-10" />
 
-      <div className="container-x grid flex-1 items-center gap-12 pt-36 pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:pt-40">
+      <div className="container-x grid flex-1 items-center gap-12 pt-36 pb-10 lg:grid-cols-[1fr_1.2fr] lg:pt-40">
         <div className="hero-copy max-w-2xl">
           <p className="hero-anim-up eyebrow mb-6 text-cyan-700" style={delay(0.2)}>
             Est. {company.established} · Ahmedabad, India
           </p>
           <h1
             id="hero-title"
-            className="font-display text-[clamp(2rem,10vw,5.25rem)] lg:text-[clamp(3rem,5.6vw,5.25rem)] font-bold uppercase leading-[0.92] tracking-tight"
+            className="font-display text-[clamp(2rem,10vw,5.25rem)] lg:text-[clamp(2.75rem,4.8vw,4.5rem)] font-bold leading-[0.92] tracking-tight"
           >
             <SplitChars text="Food Processing" />{" "}
             <SplitChars text="Machinery" offset={14} className="text-brand-cyan" />
@@ -82,41 +81,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:justify-self-end">
-          <div
-            className="hero-anim-figure relative aspect-[4/5] overflow-hidden rounded-[28px] shadow-2xl shadow-black/40"
-          >
-            <div className="hero-figure-inner absolute inset-x-0 -top-[8%] -bottom-[8%]">
-              <Image
-                src="/images/hero/semi-continuous-steam-sterilizer-plant.webp"
-                alt="JB Brothers semi continuous steam sterilizer installed at a processing plant"
-                fill
-                fetchPriority="high"
-                loading="eager"
-                quality={75}
-                sizes="(min-width: 1024px) 460px, (min-width: 540px) 460px, 90vw"
-                className="object-cover object-top"
-              />
-            </div>
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-indigo-950/30 via-transparent to-transparent" />
-          </div>
-
-          <Link
-            href={productHref("semi-continues-steam-sterllizer")}
-            className="hero-anim-pop absolute -left-4 bottom-10 max-w-[220px] rounded-2xl border border-indigo-900/10 bg-white/90 p-4 text-indigo-950 shadow-lg shadow-indigo-900/10 backdrop-blur-xl transition-colors hover:bg-white sm:-left-10"
-            style={delay(1.4)}
-          >
-            <span className="block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-cyan-700">Featured</span>
-            <span className="mt-1 block font-display text-sm font-bold leading-snug">Semi Continues Steam Sterllizer</span>
-          </Link>
-          <div
-            className="hero-anim-pop absolute -right-3 top-8 flex size-28 flex-col items-center justify-center rounded-full bg-brand-cyan text-center shadow-xl shadow-cyan-500/30 sm:-right-8"
-            style={delay(1.55)}
-          >
-            <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-indigo-950">Since</span>
-            <span className="font-display text-3xl font-bold leading-none text-indigo-950">{company.established}</span>
-          </div>
-        </div>
+        <HeroVisual />
       </div>
     </section>
   );

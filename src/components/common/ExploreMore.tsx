@@ -44,7 +44,7 @@ export function ExploreMore({ current }: { current: string }) {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="group flex min-h-16 items-center justify-between rounded-2xl border border-steel-200 bg-white px-6 font-display font-bold text-indigo-900 transition-[border-color,transform,color] duration-500 hover:-translate-y-1 hover:border-brand-cyan/50 hover:text-cyan-700"
+                className="group flex min-h-16 items-center justify-between rounded-btn border border-steel-200 bg-white px-6 font-display font-bold text-indigo-900 transition-[border-color,transform,color] duration-500 hover:-translate-y-1 hover:border-brand-cyan/50 hover:text-cyan-700"
               >
                 {l.label}
                 <ArrowUpRight aria-hidden="true" className="size-5 transition-transform duration-500 group-hover:rotate-45" />

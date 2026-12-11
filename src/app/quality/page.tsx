@@ -33,9 +33,9 @@ export default function QualityPage() {
               as="article"
               variant={i === 0 ? "left" : "right"}
               aria-labelledby={`q-${i}`}
-              className="rounded-[28px] border border-steel-200 bg-white p-8 sm:p-12"
+              className="rounded-btn border border-steel-200 bg-white p-8 sm:p-12"
             >
-              <span className="flex size-16 items-center justify-center rounded-2xl bg-indigo-700 text-white">
+              <span className="flex size-16 items-center justify-center rounded-btn bg-indigo-700 text-white">
                 <b.icon aria-hidden="true" className="size-7" />
               </span>
               <h2 id={`q-${i}`} className="mt-8 font-display text-3xl font-bold text-indigo-900">
